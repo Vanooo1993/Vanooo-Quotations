@@ -1,0 +1,26 @@
+{
+  "name": "vanooo-quotations",
+  "version": "1.0.0",
+  "description": "Functional Quotation Generator for Vanooo Removals",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node test_suite.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "vanooo",
+    "removals",
+    "quotation",
+    "generator"
+  ],
+  "author": "Antigravity",
+  "license": "ISC",
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "3.11.174"
+  }
+}

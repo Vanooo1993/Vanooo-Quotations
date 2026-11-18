@@ -1,0 +1,80 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.env
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Deployment Archives
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+vanooo-quotations-deploy.zip
+
+# Customer data, generated quotations, test downloads
+test_outputs/
+test_sec1/
+test_verified_outputs/
+test_e2e_downloads/
+test_border_repairs/
+*.pdf
+!templates_pdf/*.pdf
+*.png
+*.jpg
+*.jpeg
+*.mp4
+
+# Development scratch files, inspections, and temporary scripts
+scratch/
+templates_pdf_backup/
+audit_results.json
+audit_summary.txt
+placeholders_coords.txt
+*.bat
+
+# One-off development inspection/test scripts at root (preserve test_suite.js)
+analyze_crop.js
+audit.js
+cdp_inspect.js
+check_*.js
+classify_*.js
+crop_server.js
+extract_video_*.js
+find_*.js
+generate_all_pngs.js
+get_*.js
+inspect_*.js
+print_four.js
+render_*.js
+sample_*.js
+scan_*.js
+summarize_audit.js
+test_all_repairs.js
+test_box_repairs.js
+test_disposal_rules.js
+test_new_logic.js
+test_pdflib.js
+test_pdf_generation.js
+test_pdf_patch.js
+test_real_downloads.js
+test_render.js
+test_section2.js
+test_server.js
+verify_*.js
+
+# OS & Logs
+*.log
+.DS_Store
+Thumbs.db
