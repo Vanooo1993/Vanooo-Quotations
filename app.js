@@ -1,7 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { TEMPLATES, generateQuotation } = require('./pdfGenerator');
+const { TEMPLATES, generateQuotation, getTemplateBuffer, findTemplateFile } = require('./pdfGenerator');
 
 const PORT = process.env.PORT || 3000;
 const HOST = '0.0.0.0';
@@ -25,6 +25,45 @@ const MIME_TYPES = {
   '.woff': 'font/woff',
   '.woff2': 'font/woff2'
 };
+
+function servePdfBuffer(req, res, buf) {
+  const total = buf.length;
+  const range = req.headers.range;
+
+  if (range) {
+    const parts = range.replace(/bytes=/, '').split('-');
+    const start = parseInt(parts[0], 10);
+    const end = parts[1] ? parseInt(parts[1], 10) : total - 1;
+
+    if (isNaN(start) || isNaN(end) || start >= total || end >= total || start > end) {
+      res.writeHead(416, {
+        'Content-Range': `bytes */${total}`,
+        'Content-Type': 'application/pdf'
+      });
+      res.end();
+      return;
+    }
+
+    const chunk = buf.slice(start, end + 1);
+    res.writeHead(206, {
+      'Content-Range': `bytes ${start}-${end}/${total}`,
+      'Accept-Ranges': 'bytes',
+      'Content-Length': chunk.length,
+      'Content-Type': 'application/pdf',
+      'Cache-Control': 'public, max-age=86400'
+    });
+    res.end(chunk);
+    return;
+  }
+
+  res.writeHead(200, {
+    'Content-Type': 'application/pdf',
+    'Content-Length': total,
+    'Accept-Ranges': 'bytes',
+    'Cache-Control': 'public, max-age=86400'
+  });
+  res.end(buf);
+}
 
 const server = http.createServer(async (req, res) => {
   const hostHeader = req.headers.host || `localhost:${PORT}`;
@@ -107,18 +146,35 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Serve template PDFs directly if requested (with HTTP caching)
-  if (pathname.startsWith('/templates/')) {
-    const filename = pathname.replace('/templates/', '');
-    const safePath = path.join(TEMPLATES_DIR, path.basename(filename));
-    if (fs.existsSync(safePath)) {
-      const stat = fs.statSync(safePath);
-      res.writeHead(200, {
-        'Content-Type': 'application/pdf',
-        'Content-Length': stat.size,
-        'Cache-Control': 'public, max-age=86400'
-      });
-      fs.createReadStream(safePath).pipe(res);
+  // API: Serve template PDF with Range support and in-memory buffer
+  if (req.method === 'GET' && pathname === '/api/template-pdf') {
+    const templateName = url.searchParams.get('name');
+    if (!templateName) {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Missing template name parameter.' }));
+      return;
+    }
+    try {
+      const buf = getTemplateBuffer(TEMPLATES_DIR, templateName);
+      servePdfBuffer(req, res, buf);
+    } catch (err) {
+      res.writeHead(404, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: err.message || 'Template file not found.' }));
+    }
+    return;
+  }
+
+  // Path-based template PDF endpoints (supports /api/templates/* and /templates/*)
+  if (req.method === 'GET' && (pathname.startsWith('/api/templates/') || pathname.startsWith('/templates/'))) {
+    const rawName = pathname.replace(/^\/(?:api\/)?templates\//, '');
+    const filename = path.basename(decodeURIComponent(rawName));
+    try {
+      const buf = getTemplateBuffer(TEMPLATES_DIR, filename);
+      servePdfBuffer(req, res, buf);
+      return;
+    } catch (err) {
+      res.writeHead(404, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: err.message || 'Template file not found.' }));
       return;
     }
   }

@@ -22,11 +22,11 @@ const TEMPLATE_CONFIGS = {
     hasInventory: true,
     hasDelivery: true,
     isInventoryEditable: false,
-    nameBox: { mask: { x: 232, y: 1004, w: 135, h: 22 }, text: { x: 235, y: 1010, size: 12 } },
-    priceBox: { mask: { x: 232, y: 955, w: 135, h: 35 }, text: { x: 235, y: 967, size: 14 } },
-    refBox: { mask: { x: 15, y: 928, w: 120, h: 18 }, text: { x: 25, y: 934, size: 9.5 } },
-    dateVolBox: { mask: { x: 585, y: 1054, w: 165, h: 22 }, text: { x: 590, y: 1061, size: 10.5 } },
-    milDurBox: { mask: { x: 462, y: 1033, w: 230, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
+    nameBox: { mask: { x: 234, y: 1006, w: 131, h: 18 }, text: { x: 235, y: 1010, size: 12 } },
+    priceBox: { mask: { x: 234, y: 957, w: 131, h: 22 }, text: { x: 235, y: 967, size: 14 } },
+    refBox: { mask: { x: 20, y: 928, w: 105, h: 16 }, text: { x: 25, y: 934, size: 9.5 } },
+    dateVolBox: { mask: { x: 592, y: 1054, w: 158, h: 22 }, text: { x: 597, y: 1061, size: 10.5 } },
+    milDurBox: { mask: { x: 466, y: 1033, w: 226, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
     fromBox: { mask: { x: 465, y: 968, w: 265, h: 42 }, text: { x: 469, y: 994, size: 13.5 } },
     toBox: { mask: { x: 465, y: 888, w: 265, h: 42 }, text: { x: 469, y: 914, size: 13.5 } },
     servicesBox: { mask: { x: 20, y: 665, w: 440, h: 185 }, startY: 839.1, defaultX: 26, defaultW: 415, defaultH: 185, defaultFontSize: 13.0 },
@@ -39,11 +39,11 @@ const TEMPLATE_CONFIGS = {
     hasInventory: true,
     hasDelivery: true,
     isInventoryEditable: false,
-    nameBox: { mask: { x: 232, y: 974, w: 135, h: 22 }, text: { x: 235, y: 980, size: 12 } },
-    priceBox: { mask: { x: 232, y: 924, w: 135, h: 35 }, text: { x: 235, y: 937, size: 14 } },
-    refBox: { mask: { x: 15, y: 896, w: 120, h: 18 }, text: { x: 27, y: 902, size: 9.5 } },
-    dateVolBox: { mask: { x: 585, y: 1054, w: 165, h: 22 }, text: { x: 590, y: 1061, size: 10.5 } },
-    milDurBox: { mask: { x: 462, y: 1033, w: 230, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
+    nameBox: { mask: { x: 234, y: 976, w: 131, h: 18 }, text: { x: 235, y: 980, size: 12 } },
+    priceBox: { mask: { x: 234, y: 926, w: 131, h: 22 }, text: { x: 235, y: 937, size: 14 } },
+    refBox: { mask: { x: 20, y: 896, w: 105, h: 16 }, text: { x: 27, y: 902, size: 9.5 } },
+    dateVolBox: { mask: { x: 592, y: 1054, w: 158, h: 22 }, text: { x: 597, y: 1061, size: 10.5 } },
+    milDurBox: { mask: { x: 466, y: 1033, w: 226, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
     fromBox: { mask: { x: 465, y: 968, w: 265, h: 42 }, text: { x: 469, y: 994, size: 13.5 } },
     toBox: { mask: { x: 465, y: 888, w: 265, h: 42 }, text: { x: 469, y: 914, size: 13.5 } },
     servicesBox: { mask: { x: 20, y: 665, w: 440, h: 140 }, startY: 786.0, defaultX: 26, defaultW: 415, defaultH: 140, defaultFontSize: 13.0 },
@@ -58,9 +58,9 @@ const TEMPLATE_CONFIGS = {
     isInventoryEditable: true,
     nameBox: { mask: null, text: { centerX: 148, y: 974, size: 12.5 } },
     priceBox: { mask: null, text: { centerX: 347, y: 974, size: 14 } },
-    refBox: { mask: { x: 15, y: 934, w: 120, h: 18 }, text: { x: 22, y: 942, size: 9.5 } },
-    dateVolBox: { mask: { x: 585, y: 1054, w: 165, h: 22 }, text: { x: 590, y: 1061, size: 10.5 } },
-    milDurBox: { mask: { x: 462, y: 1033, w: 230, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
+    refBox: { mask: { x: 18, y: 934, w: 105, h: 16 }, text: { x: 22, y: 942, size: 9.5 } },
+    dateVolBox: { mask: { x: 592, y: 1054, w: 158, h: 22 }, text: { x: 597, y: 1061, size: 10.5 } },
+    milDurBox: { mask: { x: 466, y: 1033, w: 226, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
     fromBox: { mask: { x: 465, y: 968, w: 265, h: 42 }, text: { x: 469, y: 994, size: 13.5 } },
     toBox: { mask: { x: 465, y: 888, w: 265, h: 42 }, text: { x: 469, y: 914, size: 13.5 } },
     servicesBox: { mask: { x: 20, y: 695, w: 440, h: 185 }, startY: 868.1, defaultX: 26, defaultW: 415, defaultH: 185, defaultFontSize: 13.0 },
@@ -75,9 +75,9 @@ const TEMPLATE_CONFIGS = {
     isInventoryEditable: true,
     nameBox: { mask: null, text: { centerX: 148, y: 953, size: 12.5 } },
     priceBox: { mask: null, text: { centerX: 347, y: 952, size: 14 } },
-    refBox: { mask: { x: 15, y: 911, w: 120, h: 18 }, text: { x: 21, y: 919, size: 9.5 } },
-    dateVolBox: { mask: { x: 585, y: 1054, w: 165, h: 22 }, text: { x: 590, y: 1061, size: 10.5 } },
-    milDurBox: { mask: { x: 462, y: 1033, w: 230, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
+    refBox: { mask: { x: 18, y: 911, w: 105, h: 16 }, text: { x: 21, y: 919, size: 9.5 } },
+    dateVolBox: { mask: { x: 592, y: 1054, w: 158, h: 22 }, text: { x: 597, y: 1061, size: 10.5 } },
+    milDurBox: { mask: { x: 466, y: 1033, w: 226, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
     fromBox: { mask: { x: 465, y: 968, w: 265, h: 42 }, text: { x: 469, y: 994, size: 13.5 } },
     toBox: { mask: { x: 465, y: 888, w: 265, h: 42 }, text: { x: 469, y: 914, size: 13.5 } },
     servicesBox: { mask: { x: 20, y: 700, w: 440, h: 140 }, startY: 826.5, defaultX: 26, defaultW: 415, defaultH: 140, defaultFontSize: 13.0 },
@@ -93,9 +93,9 @@ const TEMPLATE_CONFIGS = {
     nameBox: { mask: null, text: { x: 45, y: 970, size: 11 } },
     oneManBox: { mask: null, text: { x: 200, y: 970, size: 13 } },
     twoPeopleBox: { mask: null, text: { x: 330, y: 970, size: 13 } },
-    refBox: { mask: { x: 10, y: 932, w: 120, h: 18 }, text: { x: 14, y: 938, size: 9.5 } },
-    dateVolBox: { mask: { x: 585, y: 1054, w: 165, h: 22 }, text: { x: 590, y: 1061, size: 10.5 } },
-    milDurBox: { mask: { x: 462, y: 1033, w: 230, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
+    refBox: { mask: { x: 10, y: 932, w: 105, h: 16 }, text: { x: 14, y: 938, size: 9.5 } },
+    dateVolBox: { mask: { x: 592, y: 1054, w: 158, h: 22 }, text: { x: 597, y: 1061, size: 10.5 } },
+    milDurBox: { mask: { x: 466, y: 1033, w: 226, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
     fromBox: { mask: { x: 465, y: 968, w: 265, h: 42 }, text: { x: 469, y: 994, size: 13.5 } },
     toBox: { mask: { x: 465, y: 888, w: 265, h: 42 }, text: { x: 469, y: 914, size: 13.5 } },
     servicesBox: { mask: { x: 20, y: 695, w: 440, h: 185 }, startY: 868.1, defaultX: 26, defaultW: 415, defaultH: 185, defaultFontSize: 13.0 },
@@ -111,9 +111,9 @@ const TEMPLATE_CONFIGS = {
     nameBox: { mask: null, text: { x: 45, y: 950, size: 11 } },
     oneManBox: { mask: null, text: { x: 200, y: 950, size: 13 } },
     twoPeopleBox: { mask: null, text: { x: 330, y: 950, size: 13 } },
-    refBox: { mask: { x: 12, y: 908, w: 120, h: 18 }, text: { x: 17, y: 915, size: 9.5 } },
+    refBox: { mask: { x: 12, y: 908, w: 105, h: 16 }, text: { x: 17, y: 915, size: 9.5 } },
     dateVolBox: { mask: { x: 610, y: 1054, w: 135, h: 22 }, text: { x: 614, y: 1061, size: 10.5 } },
-    milDurBox: { mask: { x: 480, y: 1033, w: 230, h: 20 }, text: { x: 487, y: 1040, size: 10 } },
+    milDurBox: { mask: { x: 480, y: 1033, w: 215, h: 20 }, text: { x: 487, y: 1040, size: 10 } },
     fromBox: { mask: { x: 475, y: 968, w: 255, h: 42 }, text: { x: 479, y: 994, size: 13.5 } },
     toBox: { mask: { x: 475, y: 888, w: 255, h: 42 }, text: { x: 479, y: 914, size: 13.5 } },
     servicesBox: { mask: { x: 20, y: 700, w: 440, h: 140 }, startY: 826.5, defaultX: 26, defaultW: 415, defaultH: 140, defaultFontSize: 13.0 },
@@ -127,8 +127,8 @@ const TEMPLATE_CONFIGS = {
     hasDelivery: true,
     isInventoryEditable: false,
     refBox: null,
-    dateVolBox: { mask: { x: 608, y: 1054, w: 135, h: 22 }, text: { x: 612, y: 1061, size: 10.5 } },
-    milDurBox: { mask: { x: 478, y: 1031, w: 230, h: 20 }, text: { x: 482, y: 1038, size: 10 } },
+    dateVolBox: { mask: { x: 610, y: 1054, w: 135, h: 22 }, text: { x: 612, y: 1061, size: 10.5 } },
+    milDurBox: { mask: { x: 480, y: 1031, w: 215, h: 20 }, text: { x: 482, y: 1038, size: 10 } },
     fromBox: { mask: { x: 482, y: 960, w: 255, h: 42 }, text: { x: 486, y: 986, size: 13.5 } },
     toBox: { mask: { x: 482, y: 886, w: 255, h: 42 }, text: { x: 486, y: 912, size: 13.5 } },
     servicesBox: { mask: { x: 20, y: 690, w: 440, h: 190 }, startY: 868.1, defaultX: 26, defaultW: 415, defaultH: 190, defaultFontSize: 13.0 },
@@ -141,8 +141,8 @@ const TEMPLATE_CONFIGS = {
     hasDelivery: true,
     isInventoryEditable: false,
     refBox: null,
-    dateVolBox: { mask: { x: 608, y: 1054, w: 135, h: 22 }, text: { x: 612, y: 1061, size: 10.5 } },
-    milDurBox: { mask: { x: 478, y: 1031, w: 230, h: 20 }, text: { x: 482, y: 1038, size: 10 } },
+    dateVolBox: { mask: { x: 610, y: 1054, w: 135, h: 22 }, text: { x: 612, y: 1061, size: 10.5 } },
+    milDurBox: { mask: { x: 480, y: 1031, w: 215, h: 20 }, text: { x: 482, y: 1038, size: 10 } },
     fromBox: { mask: { x: 482, y: 960, w: 255, h: 42 }, text: { x: 486, y: 986, size: 13.5 } },
     toBox: { mask: { x: 482, y: 886, w: 255, h: 42 }, text: { x: 486, y: 912, size: 13.5 } },
     servicesBox: { mask: { x: 20, y: 690, w: 440, h: 190 }, startY: 868.1, defaultX: 26, defaultW: 415, defaultH: 190, defaultFontSize: 13.0 },
@@ -155,14 +155,14 @@ const TEMPLATE_CONFIGS = {
     hasDelivery: false,
     isInventoryEditable: true,
     nameBox: {
-      mask: { x: 105, y: 766, w: 135, h: 26 },
+      mask: { x: 108, y: 768, w: 130, h: 22 },
       text: { x: 110, y: 774, size: 12.5 }
     },
     priceBox: {
-      mask: { x: 320, y: 766, w: 104, h: 26 },
+      mask: { x: 322, y: 768, w: 100, h: 22 },
       text: { x: 330, y: 774, size: 13.5 }
     },
-    refBox: { mask: { x: 35, y: 733, w: 105, h: 16 }, text: { x: 43, y: 740, size: 9.5 } },
+    refBox: { mask: { x: 38, y: 733, w: 100, h: 16 }, text: { x: 43, y: 740, size: 9.5 } },
     colDetailsPanel: { mask: { x: 486, y: 792, w: 80, h: 22 } },
     servicesBox: { mask: { x: 20, y: 555, w: 440, h: 135 }, startY: 660.8, defaultX: 28, defaultW: 415, defaultH: 135, defaultFontSize: 13.0 },
     invBox: { mask: { x: 138, y: 475, w: 280, h: 48 }, text: { x: 145, y: 516, size: 11 }, maxLines: 4 },
@@ -395,15 +395,29 @@ function formatMoney(val) {
 // In-memory template buffer cache to avoid repeated synchronous disk reads
 const TEMPLATE_BUFFERS = new Map();
 
-function getTemplateBuffer(templateDir, templateName) {
-  if (!TEMPLATE_BUFFERS.has(templateName)) {
-    const templatePath = path.join(templateDir, templateName);
-    if (!fs.existsSync(templatePath)) {
-      throw new Error(`Template PDF file not found: ${templateName}`);
+function findTemplateFile(templateDir, templateName) {
+  if (!fs.existsSync(templateDir)) return null;
+  const files = fs.readdirSync(templateDir);
+  if (files.includes(templateName)) return templateName;
+  const normTarget = templateName.replace(/\s+/g, ' ').toLowerCase();
+  for (const f of files) {
+    if (f.replace(/\s+/g, ' ').toLowerCase() === normTarget) {
+      return f;
     }
-    TEMPLATE_BUFFERS.set(templateName, fs.readFileSync(templatePath));
   }
-  return TEMPLATE_BUFFERS.get(templateName);
+  return null;
+}
+
+function getTemplateBuffer(templateDir, templateName) {
+  const actualFile = findTemplateFile(templateDir, templateName);
+  if (!actualFile) {
+    throw new Error(`Template PDF file not found: ${templateName}`);
+  }
+  if (!TEMPLATE_BUFFERS.has(actualFile)) {
+    const templatePath = path.join(templateDir, actualFile);
+    TEMPLATE_BUFFERS.set(actualFile, fs.readFileSync(templatePath));
+  }
+  return TEMPLATE_BUFFERS.get(actualFile);
 }
 
 async function generateQuotation(data, templateDir = './templates_pdf') {
@@ -969,5 +983,7 @@ module.exports = {
   TEMPLATE_CONFIGS,
   generateQuotation,
   formatDate,
-  buildTemplateDefaultServices
+  buildTemplateDefaultServices,
+  getTemplateBuffer,
+  findTemplateFile
 };
