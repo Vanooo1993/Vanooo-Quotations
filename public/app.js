@@ -24,6 +24,304 @@ const EDITABLE_INVENTORY_TEMPLATES = [
   'DISPOSAL.  MASTER.pdf'
 ];
 
+// Verified layout parameters per template (aligned with pdfGenerator.js)
+const TEMPLATE_CONFIGS = {
+  'STANDARD.MASTER (1).pdf': {
+    type: 'single',
+    hasName: true,
+    hasInventory: true,
+    hasDelivery: true,
+    isInventoryEditable: false,
+    nameBox: { mask: { x: 232, y: 1004, w: 135, h: 22 }, text: { x: 235, y: 1010, size: 12 } },
+    priceBox: { mask: { x: 232, y: 955, w: 135, h: 35 }, text: { x: 235, y: 967, size: 14 } },
+    refBox: { mask: { x: 15, y: 928, w: 120, h: 18 }, text: { x: 25, y: 934, size: 9.5 } },
+    dateVolBox: { mask: { x: 585, y: 1054, w: 165, h: 22 }, text: { x: 590, y: 1061, size: 10.5 } },
+    milDurBox: { mask: { x: 462, y: 1033, w: 230, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
+    fromBox: { mask: { x: 465, y: 968, w: 265, h: 42 }, text: { x: 469, y: 994, size: 13.5 } },
+    toBox: { mask: { x: 465, y: 888, w: 265, h: 42 }, text: { x: 469, y: 914, size: 13.5 } },
+    servicesBox: { mask: { x: 20, y: 665, w: 440, h: 185 }, startY: 839.1, defaultX: 26, defaultW: 415, defaultH: 185, defaultFontSize: 13.0 },
+    addServices: { startY: 658, checkX: 34, textX: 48, size: 10.5 },
+    invBox: { mask: { x: 30, y: 595, w: 405, h: 32 }, text: { centerX: 203, y: 609, size: 12 }, maxLines: 1 }
+  },
+  'STANDARD.AFF MASTER.pdf': {
+    type: 'single',
+    hasName: true,
+    hasInventory: true,
+    hasDelivery: true,
+    isInventoryEditable: false,
+    nameBox: { mask: { x: 232, y: 974, w: 135, h: 22 }, text: { x: 235, y: 980, size: 12 } },
+    priceBox: { mask: { x: 232, y: 924, w: 135, h: 35 }, text: { x: 235, y: 937, size: 14 } },
+    refBox: { mask: { x: 15, y: 896, w: 120, h: 18 }, text: { x: 27, y: 902, size: 9.5 } },
+    dateVolBox: { mask: { x: 585, y: 1054, w: 165, h: 22 }, text: { x: 590, y: 1061, size: 10.5 } },
+    milDurBox: { mask: { x: 462, y: 1033, w: 230, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
+    fromBox: { mask: { x: 465, y: 968, w: 265, h: 42 }, text: { x: 469, y: 994, size: 13.5 } },
+    toBox: { mask: { x: 465, y: 888, w: 265, h: 42 }, text: { x: 469, y: 914, size: 13.5 } },
+    servicesBox: { mask: { x: 20, y: 665, w: 440, h: 140 }, startY: 786.0, defaultX: 26, defaultW: 415, defaultH: 140, defaultFontSize: 13.0 },
+    addServices: { startY: 658, checkX: 34, textX: 48, size: 10.5 },
+    invBox: { mask: { x: 30, y: 595, w: 405, h: 32 }, text: { centerX: 203, y: 609, size: 12 }, maxLines: 1 }
+  },
+  'FIXED. MASTER.pdf': {
+    type: 'single',
+    hasName: true,
+    hasInventory: true,
+    hasDelivery: true,
+    isInventoryEditable: true,
+    nameBox: { mask: null, text: { centerX: 148, y: 974, size: 12.5 } },
+    priceBox: { mask: null, text: { centerX: 347, y: 974, size: 14 } },
+    refBox: { mask: { x: 15, y: 934, w: 120, h: 18 }, text: { x: 22, y: 942, size: 9.5 } },
+    dateVolBox: { mask: { x: 585, y: 1054, w: 165, h: 22 }, text: { x: 590, y: 1061, size: 10.5 } },
+    milDurBox: { mask: { x: 462, y: 1033, w: 230, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
+    fromBox: { mask: { x: 465, y: 968, w: 265, h: 42 }, text: { x: 469, y: 994, size: 13.5 } },
+    toBox: { mask: { x: 465, y: 888, w: 265, h: 42 }, text: { x: 469, y: 914, size: 13.5 } },
+    servicesBox: { mask: { x: 20, y: 695, w: 440, h: 185 }, startY: 868.1, defaultX: 26, defaultW: 415, defaultH: 185, defaultFontSize: 13.0 },
+    addServices: { startY: 727, checkX: 34, textX: 48, size: 10.5 },
+    invBox: { mask: { x: 40, y: 586, w: 380, h: 84 }, text: { x: 50, y: 655, size: 10.5 }, defaultBounds: { x: 45, y: 590, w: 375, h: 76, fontSize: 10.5, lineSpacing: 1.3 } }
+  },
+  'FIXED.AFF MASTER.pdf': {
+    type: 'single',
+    hasName: true,
+    hasInventory: true,
+    hasDelivery: true,
+    isInventoryEditable: true,
+    nameBox: { mask: null, text: { centerX: 148, y: 953, size: 12.5 } },
+    priceBox: { mask: null, text: { centerX: 347, y: 952, size: 14 } },
+    refBox: { mask: { x: 15, y: 911, w: 120, h: 18 }, text: { x: 21, y: 919, size: 9.5 } },
+    dateVolBox: { mask: { x: 585, y: 1054, w: 165, h: 22 }, text: { x: 590, y: 1061, size: 10.5 } },
+    milDurBox: { mask: { x: 462, y: 1033, w: 230, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
+    fromBox: { mask: { x: 465, y: 968, w: 265, h: 42 }, text: { x: 469, y: 994, size: 13.5 } },
+    toBox: { mask: { x: 465, y: 888, w: 265, h: 42 }, text: { x: 469, y: 914, size: 13.5 } },
+    servicesBox: { mask: { x: 20, y: 700, w: 440, h: 140 }, startY: 826.5, defaultX: 26, defaultW: 415, defaultH: 140, defaultFontSize: 13.0 },
+    addServices: { startY: 727, checkX: 34, textX: 48, size: 10.5 },
+    invBox: { mask: { x: 40, y: 586, w: 380, h: 84 }, text: { x: 50, y: 655, size: 10.5 }, defaultBounds: { x: 45, y: 590, w: 375, h: 76, fontSize: 10.5, lineSpacing: 1.3 } }
+  },
+  '12 MAN  MASTER.pdf': {
+    type: 'dual',
+    hasName: true,
+    hasInventory: true,
+    hasDelivery: true,
+    isInventoryEditable: true,
+    nameBox: { mask: null, text: { x: 45, y: 970, size: 11 } },
+    oneManBox: { mask: null, text: { x: 200, y: 970, size: 13 } },
+    twoPeopleBox: { mask: null, text: { x: 330, y: 970, size: 13 } },
+    refBox: { mask: { x: 10, y: 932, w: 120, h: 18 }, text: { x: 14, y: 938, size: 9.5 } },
+    dateVolBox: { mask: { x: 585, y: 1054, w: 165, h: 22 }, text: { x: 590, y: 1061, size: 10.5 } },
+    milDurBox: { mask: { x: 462, y: 1033, w: 230, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
+    fromBox: { mask: { x: 465, y: 968, w: 265, h: 42 }, text: { x: 469, y: 994, size: 13.5 } },
+    toBox: { mask: { x: 465, y: 888, w: 265, h: 42 }, text: { x: 469, y: 914, size: 13.5 } },
+    servicesBox: { mask: { x: 20, y: 695, w: 440, h: 185 }, startY: 868.1, defaultX: 26, defaultW: 415, defaultH: 185, defaultFontSize: 13.0 },
+    addServices: { startY: 727, checkX: 34, textX: 48, size: 10.5 },
+    invBox: { mask: { x: 40, y: 586, w: 380, h: 84 }, text: { x: 50, y: 655, size: 10.5 }, defaultBounds: { x: 45, y: 590, w: 375, h: 76, fontSize: 10.5, lineSpacing: 1.3 } }
+  },
+  '12 MAN.AFF MASTER.pdf': {
+    type: 'dual',
+    hasName: true,
+    hasInventory: true,
+    hasDelivery: true,
+    isInventoryEditable: true,
+    nameBox: { mask: null, text: { x: 45, y: 950, size: 11 } },
+    oneManBox: { mask: null, text: { x: 200, y: 950, size: 13 } },
+    twoPeopleBox: { mask: null, text: { x: 330, y: 950, size: 13 } },
+    refBox: { mask: { x: 12, y: 908, w: 120, h: 18 }, text: { x: 17, y: 915, size: 9.5 } },
+    dateVolBox: { mask: { x: 610, y: 1054, w: 135, h: 22 }, text: { x: 614, y: 1061, size: 10.5 } },
+    milDurBox: { mask: { x: 480, y: 1033, w: 230, h: 20 }, text: { x: 487, y: 1040, size: 10 } },
+    fromBox: { mask: { x: 475, y: 968, w: 255, h: 42 }, text: { x: 479, y: 994, size: 13.5 } },
+    toBox: { mask: { x: 475, y: 888, w: 255, h: 42 }, text: { x: 479, y: 914, size: 13.5 } },
+    servicesBox: { mask: { x: 20, y: 700, w: 440, h: 140 }, startY: 826.5, defaultX: 26, defaultW: 415, defaultH: 140, defaultFontSize: 13.0 },
+    addServices: { startY: 727, checkX: 34, textX: 48, size: 10.5 },
+    invBox: { mask: { x: 40, y: 586, w: 380, h: 84 }, text: { x: 50, y: 655, size: 10.5 }, defaultBounds: { x: 45, y: 590, w: 375, h: 76, fontSize: 10.5, lineSpacing: 1.3 } }
+  },
+  'HOURLY LUTON. MASTER.pdf': {
+    type: 'hourly',
+    hasName: false,
+    hasInventory: false,
+    hasDelivery: true,
+    isInventoryEditable: false,
+    refBox: null,
+    dateVolBox: { mask: { x: 608, y: 1054, w: 135, h: 22 }, text: { x: 612, y: 1061, size: 10.5 } },
+    milDurBox: { mask: { x: 478, y: 1031, w: 230, h: 20 }, text: { x: 482, y: 1038, size: 10 } },
+    fromBox: { mask: { x: 482, y: 960, w: 255, h: 42 }, text: { x: 486, y: 986, size: 13.5 } },
+    toBox: { mask: { x: 482, y: 886, w: 255, h: 42 }, text: { x: 486, y: 912, size: 13.5 } },
+    servicesBox: { mask: { x: 20, y: 690, w: 440, h: 190 }, startY: 868.1, defaultX: 26, defaultW: 415, defaultH: 190, defaultFontSize: 13.0 },
+    addServices: { startY: 727, checkX: 34, textX: 48, size: 10.5 }
+  },
+  'HOURLY TRANSIT. MASTER.pdf': {
+    type: 'hourly',
+    hasName: false,
+    hasInventory: false,
+    hasDelivery: true,
+    isInventoryEditable: false,
+    refBox: null,
+    dateVolBox: { mask: { x: 608, y: 1054, w: 135, h: 22 }, text: { x: 612, y: 1061, size: 10.5 } },
+    milDurBox: { mask: { x: 478, y: 1031, w: 230, h: 20 }, text: { x: 482, y: 1038, size: 10 } },
+    fromBox: { mask: { x: 482, y: 960, w: 255, h: 42 }, text: { x: 486, y: 986, size: 13.5 } },
+    toBox: { mask: { x: 482, y: 886, w: 255, h: 42 }, text: { x: 486, y: 912, size: 13.5 } },
+    servicesBox: { mask: { x: 20, y: 690, w: 440, h: 190 }, startY: 868.1, defaultX: 26, defaultW: 415, defaultH: 190, defaultFontSize: 13.0 },
+    addServices: { startY: 727, checkX: 34, textX: 48, size: 10.5 }
+  },
+  'DISPOSAL.  MASTER.pdf': {
+    type: 'disposal',
+    hasName: true,
+    hasInventory: true,
+    hasDelivery: false,
+    isInventoryEditable: true,
+    nameBox: {
+      mask: { x: 105, y: 766, w: 135, h: 26 },
+      text: { x: 110, y: 774, size: 12.5 }
+    },
+    priceBox: {
+      mask: { x: 320, y: 766, w: 104, h: 26 },
+      text: { x: 330, y: 774, size: 13.5 }
+    },
+    refBox: { mask: { x: 35, y: 733, w: 105, h: 16 }, text: { x: 43, y: 740, size: 9.5 } },
+    colDetailsPanel: { mask: { x: 486, y: 792, w: 80, h: 22 } },
+    servicesBox: { mask: { x: 20, y: 555, w: 440, h: 135 }, startY: 660.8, defaultX: 28, defaultW: 415, defaultH: 135, defaultFontSize: 13.0 },
+    invBox: { mask: { x: 138, y: 475, w: 280, h: 48 }, text: { x: 145, y: 516, size: 11 }, maxLines: 4 },
+    addServices: { startY: 538, checkX: 40, textX: 56, size: 10.5 }
+  }
+};
+
+function formatDate(dateStr) {
+  if (!dateStr || !String(dateStr).trim()) return '';
+  const parts = String(dateStr).trim().split('-');
+  if (parts.length === 3) {
+    const year = parseInt(parts[0], 10);
+    const monthIdx = parseInt(parts[1], 10) - 1;
+    const day = parseInt(parts[2], 10);
+    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    if (!isNaN(year) && monthIdx >= 0 && monthIdx < 12 && !isNaN(day)) {
+      return `${day} ${months[monthIdx]} ${year}`;
+    }
+  }
+  const d = new Date(dateStr);
+  if (isNaN(d.getTime())) return String(dateStr).trim();
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+function formatMoney(val) {
+  if (val === undefined || val === null || String(val).trim() === '') return null;
+  const num = Number(val);
+  if (isNaN(num) || num < 0) return null;
+  return num.toFixed(2);
+}
+
+function wrapTextCanvas(ctx, text, maxWidth) {
+  if (!text) return [];
+  const words = text.split(' ');
+  const lines = [];
+  let currentLine = '';
+  for (const word of words) {
+    const testLine = currentLine ? `${currentLine} ${word}` : word;
+    if (ctx.measureText(testLine).width > maxWidth && currentLine) {
+      lines.push(currentLine);
+      currentLine = word;
+    } else {
+      currentLine = testLine;
+    }
+  }
+  if (currentLine) lines.push(currentLine);
+  return lines;
+}
+
+function computeStateHash(data) {
+  return JSON.stringify(data);
+}
+
+// In-memory cache for rendered template base canvases
+const templateBaseCache = new Map();
+
+async function getOrLoadTemplateBase(templateName) {
+  if (templateBaseCache.has(templateName)) {
+    return templateBaseCache.get(templateName);
+  }
+
+  const loadPromise = (async () => {
+    const isDisposal = templateName.includes('DISPOSAL');
+    const pageHeight = isDisposal ? 1152 : 1179;
+    const width = 768;
+
+    const loadingTask = pdfjsLib.getDocument({
+      url: `/templates/${encodeURIComponent(templateName)}`,
+      cMapUrl: 'lib/cmaps/',
+      cMapPacked: true,
+      standardFontDataUrl: 'lib/standard_fonts/'
+    });
+
+    const pdfDoc = await loadingTask.promise;
+    const page = await pdfDoc.getPage(1);
+
+    const dpr = 2.0; // High resolution base canvas for pristine sharpness
+    const viewport = page.getViewport({ scale: dpr });
+    const offCanvas = document.createElement('canvas');
+    offCanvas.width = Math.floor(viewport.width);
+    offCanvas.height = Math.floor(viewport.height);
+    const offCtx = offCanvas.getContext('2d');
+    offCtx.direction = 'ltr';
+
+    await page.render({
+      canvasContext: offCtx,
+      viewport: viewport
+    }).promise;
+
+    // Apply permanent template corrections & clean masks onto the cached base canvas:
+    offCtx.save();
+    offCtx.scale(dpr, dpr);
+
+    // 1. Optional services table correction (for all 8 non-disposal templates)
+    if (!isDisposal) {
+      offCtx.fillStyle = '#ffffff';
+      offCtx.fillRect(61, pageHeight - 340, 175, 17);
+      offCtx.fillStyle = '#14141f';
+      offCtx.font = '11px "Helvetica Neue", Helvetica, Arial, sans-serif';
+      offCtx.textBaseline = 'alphabetic';
+      offCtx.fillText('Triple wardrobe dismantling', 64, pageHeight - 327.5);
+    }
+
+    // 2. Clean mask over default Included Services area
+    const svcMask = isDisposal ? { x: 20, y: 555, w: 440, h: 135 } : { x: 20, y: 665, w: 440, h: 185 };
+    offCtx.fillStyle = '#ffffff';
+    offCtx.fillRect(svcMask.x, pageHeight - svcMask.y - svcMask.h, svcMask.w, svcMask.h);
+
+    // 3. Clean mask over Inventory area
+    if (templateName.startsWith('STANDARD')) {
+      offCtx.fillStyle = '#ffffff';
+      offCtx.fillRect(30, pageHeight - 595 - 32, 405, 32);
+    } else if (isDisposal) {
+      offCtx.fillStyle = '#ffffff';
+      offCtx.fillRect(138, pageHeight - 475 - 48, 280, 48);
+      // Disposal collection details repairs
+      offCtx.fillStyle = '#f4f1fc';
+      offCtx.fillRect(486, pageHeight - 792 - 22, 80, 22);
+      // Restored lines
+      offCtx.strokeStyle = '#7265c0';
+      offCtx.lineWidth = 1.2;
+      offCtx.beginPath();
+      offCtx.moveTo(26, pageHeight - 751.5);
+      offCtx.lineTo(425, pageHeight - 751.5);
+      offCtx.stroke();
+      offCtx.beginPath();
+      offCtx.moveTo(492, pageHeight - 782);
+      offCtx.lineTo(723, pageHeight - 782);
+      offCtx.stroke();
+    } else {
+      offCtx.fillStyle = '#ffffff';
+      offCtx.fillRect(35, pageHeight - 670, 395, 84);
+    }
+
+    offCtx.restore();
+
+    return {
+      baseCanvas: offCanvas,
+      width,
+      height: pageHeight,
+      pdfDoc
+    };
+  })();
+
+  templateBaseCache.set(templateName, loadPromise);
+  return loadPromise;
+}
+
 const state = {
   selectedTemplate: 'STANDARD.MASTER (1).pdf',
   currentPdfBytes: null,
@@ -556,7 +854,7 @@ function bindEvents() {
   });
 
   window.addEventListener('resize', () => {
-    if (state.zoomMode === 'fit' && state.currentPdfDoc) {
+    if (state.zoomMode === 'fit' && templateBaseCache.has(state.selectedTemplate)) {
       renderCurrentPage();
     }
   });
@@ -720,12 +1018,15 @@ function getFormData() {
 }
 
 function triggerPreviewUpdate(immediate = false) {
+  // Invalidate export cache since current data has changed
+  state.cachedExport = null;
+
+  // 1. Instant client-side preview update (< 1ms latency, 60fps responsive typing)
+  renderCurrentPage();
+
+  // 2. Debounced background export generation (silently prepares official PDF in background)
   if (state.debounceTimer) clearTimeout(state.debounceTimer);
-  if (immediate) {
-    updatePreview();
-  } else {
-    state.debounceTimer = setTimeout(updatePreview, 220);
-  }
+  state.debounceTimer = setTimeout(runBackgroundExportSync, immediate ? 50 : 500);
 }
 
 function isPdfBytesValid(bytes) {
@@ -760,25 +1061,20 @@ async function fetchQuotationPdfBytes(payload, signal) {
   return bytes;
 }
 
-async function updatePreview() {
+async function runBackgroundExportSync() {
   const seq = ++state.renderSeq;
   if (state.activeFetchController) {
     state.activeFetchController.abort();
   }
   state.activeFetchController = new AbortController();
 
-  el.loadingOverlay.classList.remove('hidden');
-  hideError();
-
   try {
     const payload = getFormData();
-    payload.forPreview = true;
+    payload.forPreview = false;
+    const hash = computeStateHash(payload);
+
     const pdfBytes = await fetchQuotationPdfBytes(payload, state.activeFetchController.signal);
-
-    if (seq !== state.renderSeq) return; // Stale response superseded
-
-    // Keep an independent copy for download so PDF.js worker transfer cannot detach it
-    state.currentPdfBytes = new Uint8Array(pdfBytes);
+    if (seq !== state.renderSeq) return; // Superseded by newer input
 
     const loadingTask = pdfjsLib.getDocument({
       data: new Uint8Array(pdfBytes),
@@ -790,31 +1086,88 @@ async function updatePreview() {
     const pdfDoc = await loadingTask.promise;
     if (seq !== state.renderSeq) return;
 
+    state.currentPdfBytes = new Uint8Array(pdfBytes);
     state.currentPdfDoc = pdfDoc;
     state.totalPageCount = pdfDoc.numPages;
-
-    if (state.currentPageNum > state.totalPageCount) {
-      state.currentPageNum = 1;
-    }
+    state.cachedExport = {
+      hash,
+      bytes: new Uint8Array(pdfBytes),
+      pdfDoc
+    };
 
     el.pageIndicator.textContent = `${state.currentPageNum} / ${state.totalPageCount}`;
     el.btnDownloadZip.classList.toggle('hidden', state.totalPageCount <= 1);
 
-    await renderCurrentPage();
+    // If viewing page 2+, render it now that export PDF is ready
+    if (state.currentPageNum > 1) {
+      await renderPdfJsPage(pdfDoc, state.currentPageNum);
+    }
   } catch (err) {
     if (err.name === 'AbortError') return;
-    console.error('Preview update error:', err);
-    showError(`Preview error: ${err.message}`);
-  } finally {
-    if (seq === state.renderSeq) {
-      el.loadingOverlay.classList.add('hidden');
-    }
+    console.warn('Background export sync notification:', err.message);
   }
 }
 
 async function renderCurrentPage() {
-  if (!state.currentPdfDoc) return;
+  const t = state.selectedTemplate;
+  const isDisposal = t.includes('DISPOSAL');
+  const pageHeight = isDisposal ? 1152 : 1179;
+  const pageWidth = 768;
 
+  // Multi-page continuation page rendering (Page 2+)
+  if (state.currentPageNum > 1) {
+    if (state.cachedExport && state.cachedExport.pdfDoc) {
+      await renderPdfJsPage(state.cachedExport.pdfDoc, state.currentPageNum);
+      return;
+    }
+  }
+
+  // Page 1: Instant Client-Side Base + Fields Canvas Rendering
+  let baseData = templateBaseCache.get(t);
+  if (!baseData || typeof baseData.then === 'function') {
+    el.loadingOverlay.classList.remove('hidden');
+    try {
+      baseData = await getOrLoadTemplateBase(t);
+    } catch (err) {
+      console.error('Error loading template base:', err);
+      showError(`Error loading template: ${err.message}`);
+      return;
+    } finally {
+      el.loadingOverlay.classList.add('hidden');
+    }
+  }
+
+  const canvas = el.previewCanvas;
+  if (!canvas) return;
+
+  const scale = state.zoomMode === 'fit'
+    ? getFitScale(pageWidth)
+    : state.zoomScale;
+
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.floor(pageWidth * scale * dpr);
+  canvas.height = Math.floor(pageHeight * scale * dpr);
+  canvas.style.width = `${Math.floor(pageWidth * scale)}px`;
+  canvas.style.height = `${Math.floor(pageHeight * scale)}px`;
+
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+  ctx.direction = 'ltr';
+
+  // 1. Draw cached clean template base (stationery + static repairs)
+  ctx.drawImage(baseData.baseCanvas, 0, 0, pageWidth, pageHeight);
+
+  // 2. Draw live quotation text fields on top
+  const formData = getFormData();
+  drawQuotationFieldsOnCanvas(ctx, formData, pageHeight, t);
+
+  // 3. Update overlay positions & page indicators
+  el.pageIndicator.textContent = `${state.currentPageNum} / ${state.totalPageCount}`;
+  updateLiveServicesOverlayPosition();
+  updateLiveInventoryOverlayPosition();
+}
+
+async function renderPdfJsPage(pdfDoc, pageNum) {
   if (state.activeRenderTask) {
     try {
       state.activeRenderTask.cancel();
@@ -823,7 +1176,7 @@ async function renderCurrentPage() {
     state.activeRenderTask = null;
   }
 
-  const page = await state.currentPdfDoc.getPage(state.currentPageNum);
+  const page = await pdfDoc.getPage(pageNum);
   const unscaledViewport = page.getViewport({ scale: 1.0 });
 
   const scale = state.zoomMode === 'fit'
@@ -859,9 +1212,335 @@ async function renderCurrentPage() {
     }
   }
 
-  el.pageIndicator.textContent = `${state.currentPageNum} / ${state.totalPageCount}`;
-  updateLiveServicesOverlayPosition();
-  updateLiveInventoryOverlayPosition();
+  el.pageIndicator.textContent = `${pageNum} / ${state.totalPageCount}`;
+  el.liveServicesOverlay.classList.add('hidden');
+  el.liveInventoryOverlay.classList.add('hidden');
+}
+
+function drawQuotationFieldsOnCanvas(ctx, data, pageHeight, templateName) {
+  const isDisposal = templateName.includes('DISPOSAL');
+  const isHourly = templateName.includes('HOURLY');
+  const isAff = templateName.includes('AFF');
+
+  const navyColor = '#170d5c';
+  const orangeColor = isAff ? '#ff913b' : '#d9882f';
+  const purpleLineColor = '#7265c0';
+  const moveCardBg = '#ece8f5';
+  const dispCardBg = '#f4f1fc';
+  const white = '#ffffff';
+
+  const cfg = TEMPLATE_CONFIGS[templateName];
+  if (!cfg) return;
+
+  ctx.textBaseline = 'alphabetic';
+
+  // 1. Customer Name
+  if (cfg.hasName && cfg.nameBox) {
+    if (cfg.nameBox.mask) {
+      const m = cfg.nameBox.mask;
+      ctx.fillStyle = white;
+      ctx.fillRect(m.x, pageHeight - m.y - m.h, m.w, m.h);
+    }
+    const custName = (data.customerName || '').trim();
+    if (custName) {
+      const t = cfg.nameBox.text;
+      let fontSize = t.size;
+      const maxNameW = (cfg.nameBox.mask ? cfg.nameBox.mask.w : 140) - 8;
+      ctx.font = `bold ${fontSize}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+      while (fontSize > 8 && ctx.measureText(custName).width > maxNameW) {
+        fontSize -= 0.5;
+        ctx.font = `bold ${fontSize}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+      }
+      let textX = t.x;
+      if (t.centerX) {
+        textX = Math.round(t.centerX - ctx.measureText(custName).width / 2);
+      }
+      ctx.fillStyle = navyColor;
+      ctx.fillText(custName, textX, pageHeight - t.y);
+    }
+    if (cfg.nameBox.underline) {
+      const u = cfg.nameBox.underline;
+      ctx.strokeStyle = purpleLineColor;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(u.x1, pageHeight - u.y);
+      ctx.lineTo(u.x2, pageHeight - u.y);
+      ctx.stroke();
+    }
+  }
+
+  // 2. Prices
+  if (cfg.type === 'single' || cfg.type === 'disposal') {
+    if (cfg.priceBox && cfg.priceBox.mask) {
+      const m = cfg.priceBox.mask;
+      ctx.fillStyle = white;
+      ctx.fillRect(m.x, pageHeight - m.y - m.h, m.w, m.h);
+    }
+    const formatted = formatMoney(data.price);
+    if (formatted !== null && cfg.priceBox && cfg.priceBox.text) {
+      const t = cfg.priceBox.text;
+      const priceStr = `£${formatted}`;
+      ctx.font = `bold ${t.size}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+      let textX = t.x;
+      if (t.centerX) {
+        textX = Math.round(t.centerX - ctx.measureText(priceStr).width / 2);
+      }
+      ctx.fillStyle = orangeColor;
+      ctx.fillText(priceStr, textX, pageHeight - t.y);
+    }
+    if (cfg.priceBox && cfg.priceBox.rightBorder) {
+      const rb = cfg.priceBox.rightBorder;
+      ctx.strokeStyle = purpleLineColor;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(rb.x, pageHeight - rb.y1);
+      ctx.lineTo(rb.x, pageHeight - rb.y2);
+      ctx.stroke();
+    }
+    if (cfg.priceBox && cfg.priceBox.bottomLine) {
+      const bl = cfg.priceBox.bottomLine;
+      ctx.strokeStyle = purpleLineColor;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(bl.x1, pageHeight - bl.y);
+      ctx.lineTo(bl.x2, pageHeight - bl.y);
+      ctx.stroke();
+    }
+  } else if (cfg.type === 'dual') {
+    if (cfg.oneManBox && cfg.oneManBox.mask) {
+      const m1 = cfg.oneManBox.mask;
+      ctx.fillStyle = white;
+      ctx.fillRect(m1.x, pageHeight - m1.y - m1.h, m1.w, m1.h);
+    }
+    if (cfg.twoPeopleBox && cfg.twoPeopleBox.mask) {
+      const m2 = cfg.twoPeopleBox.mask;
+      ctx.fillStyle = white;
+      ctx.fillRect(m2.x, pageHeight - m2.y - m2.h, m2.w, m2.h);
+    }
+    const f1 = formatMoney(data.oneManPrice);
+    if (f1 !== null && cfg.oneManBox && cfg.oneManBox.text) {
+      ctx.font = `bold ${cfg.oneManBox.text.size}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+      ctx.fillStyle = orangeColor;
+      ctx.fillText(`£${f1}`, cfg.oneManBox.text.x, pageHeight - cfg.oneManBox.text.y);
+    }
+    const f2 = formatMoney(data.twoPeoplePrice);
+    if (f2 !== null && cfg.twoPeopleBox && cfg.twoPeopleBox.text) {
+      ctx.font = `bold ${cfg.twoPeopleBox.text.size}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+      ctx.fillStyle = orangeColor;
+      ctx.fillText(`£${f2}`, cfg.twoPeopleBox.text.x, pageHeight - cfg.twoPeopleBox.text.y);
+    }
+    if (cfg.oneManBox && cfg.oneManBox.underline) {
+      const u = cfg.oneManBox.underline;
+      ctx.strokeStyle = purpleLineColor;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(u.x1, pageHeight - u.y);
+      ctx.lineTo(u.x2, pageHeight - u.y);
+      ctx.stroke();
+    }
+    if (cfg.twoPeopleBox && cfg.twoPeopleBox.underline) {
+      const u = cfg.twoPeopleBox.underline;
+      ctx.strokeStyle = purpleLineColor;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(u.x1, pageHeight - u.y);
+      ctx.lineTo(u.x2, pageHeight - u.y);
+      ctx.stroke();
+    }
+  }
+
+  // 3. Reference (non-hourly)
+  if (!isHourly && cfg.refBox && cfg.refBox.text) {
+    if (cfg.refBox.mask) {
+      const m = cfg.refBox.mask;
+      ctx.fillStyle = white;
+      ctx.fillRect(m.x, pageHeight - m.y - m.h, m.w, m.h);
+    }
+    const refVal = (data.reference || '').trim();
+    if (refVal) {
+      ctx.font = `${cfg.refBox.text.size}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+      ctx.fillStyle = navyColor;
+      ctx.fillText(`Ref: ${refVal}`, cfg.refBox.text.x, pageHeight - cfg.refBox.text.y);
+    }
+  }
+
+  // 4. Move Details (non-disposal)
+  if (!isDisposal && cfg.dateVolBox && cfg.milDurBox) {
+    // Date & Volume
+    const dvm = cfg.dateVolBox.mask;
+    ctx.fillStyle = moveCardBg;
+    ctx.fillRect(dvm.x, pageHeight - dvm.y - dvm.h, dvm.w, dvm.h);
+
+    const formattedDate = formatDate(data.date);
+    const hasVol = data.volume !== undefined && data.volume !== null && String(data.volume).trim() !== '';
+    const volText = hasVol ? `${String(data.volume).trim()} m³` : '';
+
+    let dvCombined = '';
+    if (formattedDate && volText) dvCombined = `${formattedDate} | ${volText}`;
+    else if (formattedDate) dvCombined = formattedDate;
+    else if (volText) dvCombined = volText;
+
+    if (dvCombined) {
+      let dvSize = cfg.dateVolBox.text.size;
+      const maxDvW = 745 - cfg.dateVolBox.text.x;
+      ctx.font = `bold ${dvSize}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+      while (dvSize > 7.5 && ctx.measureText(dvCombined).width > maxDvW) {
+        dvSize -= 0.5;
+        ctx.font = `bold ${dvSize}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+      }
+      ctx.fillStyle = navyColor;
+      ctx.fillText(dvCombined, cfg.dateVolBox.text.x, pageHeight - cfg.dateVolBox.text.y);
+    }
+
+    // Mileage & Duration
+    const mdm = cfg.milDurBox.mask;
+    ctx.fillStyle = moveCardBg;
+    ctx.fillRect(mdm.x, pageHeight - mdm.y - mdm.h, mdm.w, mdm.h);
+
+    const hasMileage = data.mileage !== undefined && data.mileage !== null && String(data.mileage).trim() !== '';
+    const milVal = hasMileage ? Number(data.mileage) : null;
+    const milText = hasMileage ? `(${String(data.mileage).trim()} ${milVal === 1 ? 'mile' : 'miles'})` : '';
+
+    const hasHours = data.durationHours !== undefined && data.durationHours !== null && String(data.durationHours).trim() !== '';
+    const hasMinutes = data.durationMinutes !== undefined && data.durationMinutes !== null && String(data.durationMinutes).trim() !== '';
+
+    let durText = '';
+    if (hasHours && hasMinutes) durText = `${String(data.durationHours).trim()}h ${String(data.durationMinutes).trim()}min`;
+    else if (hasHours) durText = `${String(data.durationHours).trim()}h`;
+    else if (hasMinutes) durText = `${String(data.durationMinutes).trim()}min`;
+
+    let mdCombined = '';
+    if (milText && durText) mdCombined = `${milText} ${durText}`;
+    else if (milText) mdCombined = milText;
+    else if (durText) mdCombined = durText;
+
+    if (mdCombined) {
+      ctx.font = `${cfg.milDurBox.text.size}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+      ctx.fillStyle = navyColor;
+      ctx.fillText(mdCombined, cfg.milDurBox.text.x, pageHeight - cfg.milDurBox.text.y);
+    }
+
+    // FROM
+    const fm = cfg.fromBox.mask;
+    ctx.fillStyle = moveCardBg;
+    ctx.fillRect(fm.x, pageHeight - fm.y - fm.h, fm.w, fm.h);
+    const fromLoc = (data.collectionLocation || '').trim();
+    const fromAcc = (data.collectionAccess || '').trim();
+    let fromCombined = '';
+    if (fromLoc && fromAcc) fromCombined = `${fromLoc} — ${fromAcc}`;
+    else if (fromLoc) fromCombined = fromLoc;
+    else if (fromAcc) fromCombined = fromAcc;
+
+    if (fromCombined) {
+      ctx.font = `bold ${cfg.fromBox.text.size}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+      ctx.fillStyle = navyColor;
+      const lines = wrapTextCanvas(ctx, fromCombined, fm.w - 10);
+      let cy = pageHeight - cfg.fromBox.text.y;
+      for (const l of lines.slice(0, 2)) {
+        ctx.fillText(l, cfg.fromBox.text.x, cy);
+        cy += 16;
+      }
+    }
+
+    // TO
+    const tm = cfg.toBox.mask;
+    ctx.fillStyle = moveCardBg;
+    ctx.fillRect(tm.x, pageHeight - tm.y - tm.h, tm.w, tm.h);
+    const toLoc = (data.deliveryLocation || '').trim();
+    const toAcc = (data.deliveryAccess || '').trim();
+    let toCombined = '';
+    if (toLoc && toAcc) toCombined = `${toLoc} — ${toAcc}`;
+    else if (toLoc) toCombined = toLoc;
+    else if (toAcc) toCombined = toAcc;
+
+    if (toCombined) {
+      ctx.font = `bold ${cfg.toBox.text.size}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+      ctx.fillStyle = navyColor;
+      const lines = wrapTextCanvas(ctx, toCombined, tm.w - 10);
+      let cy = pageHeight - cfg.toBox.text.y;
+      for (const l of lines.slice(0, 2)) {
+        ctx.fillText(l, cfg.toBox.text.x, cy);
+        cy += 16;
+      }
+    }
+  }
+
+  // 5. Disposal Collection Details
+  if (isDisposal) {
+    ctx.fillStyle = dispCardBg;
+    ctx.fillRect(486, pageHeight - 792 - 22, 80, 22);
+
+    const colLoc = (data.collectionLocation || '').trim();
+    const colAcc = (data.collectionAccess || '').trim();
+    let colCombined = '';
+    if (colLoc && colAcc) colCombined = `${colLoc} — ${colAcc}`;
+    else if (colLoc) colCombined = colLoc;
+    else if (colAcc) colCombined = colAcc;
+
+    let cy = 854;
+    ctx.fillStyle = navyColor;
+    if (colCombined) {
+      ctx.font = `bold 13.5px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+      const lines = wrapTextCanvas(ctx, colCombined, 225);
+      for (const l of lines.slice(0, 2)) {
+        ctx.fillText(l, 486, pageHeight - cy);
+        cy -= 17;
+      }
+    } else {
+      cy -= 17;
+    }
+
+    const hasVol = data.volume !== undefined && data.volume !== null && String(data.volume).trim() !== '';
+    if (hasVol) {
+      cy -= 3;
+      ctx.font = `bold 11px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+      ctx.fillText(`Estimated Volume: ${String(data.volume).trim()} m³`, 486, pageHeight - cy);
+      cy -= 16;
+    }
+
+    const formattedDate = formatDate(data.date);
+    if (formattedDate) {
+      if (!hasVol) cy -= 3;
+      ctx.font = `bold 10.5px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+      ctx.fillText(`Date: ${formattedDate}`, 486, pageHeight - cy);
+    }
+  }
+
+  // 6. Standard & Standard AFF Property Description Sentence
+  if (templateName.startsWith('STANDARD')) {
+    ctx.fillStyle = white;
+    ctx.fillRect(30, pageHeight - 595 - 32, 405, 32);
+
+    let sentence = '';
+    let rawDesc = (data.propertyDescription !== undefined ? data.propertyDescription : (data.inventory || '')).trim();
+    rawDesc = rawDesc.replace(/[\r\n]+/g, ', ').replace(/\s+/g, ' ').trim();
+    if (rawDesc) {
+      if (/^standard items for\s+/i.test(rawDesc)) {
+        sentence = rawDesc;
+      } else {
+        sentence = `Standard items for ${rawDesc}`;
+      }
+    }
+
+    if (sentence) {
+      let fSize = (cfg.invBox && cfg.invBox.text && cfg.invBox.text.size) || 12;
+      const inventoryCenterX = (cfg.invBox && cfg.invBox.text && cfg.invBox.text.centerX) || 203;
+      const maxW = 390;
+      ctx.font = `bold ${fSize}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+      let textWidth = ctx.measureText(sentence).width;
+      if (textWidth > maxW) {
+        while (fSize > 8 && ctx.measureText(sentence).width > maxW) {
+          fSize -= 0.5;
+          ctx.font = `bold ${fSize}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+        }
+        textWidth = ctx.measureText(sentence).width;
+      }
+      const textX = Math.round(inventoryCenterX - textWidth / 2);
+      const textY = (cfg.invBox && cfg.invBox.text && cfg.invBox.text.y) || 609;
+      ctx.fillStyle = navyColor;
+      ctx.fillText(sentence, textX, pageHeight - textY);
+    }
+  }
 }
 
 const TEMPLATE_DEFAULT_SERVICES_APP = {
@@ -1030,7 +1709,7 @@ function getInventoryBoxPdfCoords() {
 }
 
 function updateLiveInventoryOverlayPosition() {
-  if (!EDITABLE_INVENTORY_TEMPLATES.includes(state.selectedTemplate) || state.currentPageNum !== 1 || !state.currentPdfDoc) {
+  if (!EDITABLE_INVENTORY_TEMPLATES.includes(state.selectedTemplate) || state.currentPageNum !== 1 || !templateBaseCache.has(state.selectedTemplate)) {
     el.liveInventoryOverlay.classList.add('hidden');
     return;
   }
@@ -1072,7 +1751,7 @@ function updateLiveInventoryOverlayPosition() {
 }
 
 function updateLiveServicesOverlayPosition() {
-  if (state.currentPageNum !== 1 || !state.currentPdfDoc) {
+  if (state.currentPageNum !== 1 || !templateBaseCache.has(state.selectedTemplate)) {
     el.liveServicesOverlay.classList.add('hidden');
     return;
   }
@@ -1601,12 +2280,29 @@ async function downloadCurrentPdf() {
   hideError();
   try {
     const payload = getFormData();
-    const freshBytes = await fetchQuotationPdfBytes(payload);
-    if (!isPdfBytesValid(freshBytes)) {
-      throw new Error('Generated PDF bytes failed validation.');
+    payload.forPreview = false;
+    const currentHash = computeStateHash(payload);
+
+    let pdfBytes;
+    if (state.cachedExport && state.cachedExport.hash === currentHash && state.cachedExport.bytes) {
+      // Re-use pre-generated export PDF with 0ms wait!
+      pdfBytes = state.cachedExport.bytes;
+    } else {
+      pdfBytes = await fetchQuotationPdfBytes(payload);
+      if (!isPdfBytesValid(pdfBytes)) {
+        throw new Error('Generated PDF bytes failed validation.');
+      }
+      const loadingTask = pdfjsLib.getDocument({
+        data: new Uint8Array(pdfBytes),
+        cMapUrl: 'lib/cmaps/',
+        cMapPacked: true,
+        standardFontDataUrl: 'lib/standard_fonts/'
+      });
+      const exportDoc = await loadingTask.promise;
+      state.cachedExport = { hash: currentHash, bytes: new Uint8Array(pdfBytes), pdfDoc: exportDoc };
     }
 
-    const blob = new Blob([freshBytes], { type: 'application/pdf' });
+    const blob = new Blob([pdfBytes], { type: 'application/pdf' });
     if (blob.size < 100) {
       throw new Error('Generated PDF file is empty.');
     }
@@ -1628,19 +2324,26 @@ async function downloadCurrentPng() {
   try {
     const payload = getFormData();
     payload.forPreview = false;
-    const freshBytes = await fetchQuotationPdfBytes(payload);
-    if (!isPdfBytesValid(freshBytes)) {
-      throw new Error('Generated PDF bytes failed validation.');
+    const currentHash = computeStateHash(payload);
+
+    let exportDoc;
+    if (state.cachedExport && state.cachedExport.hash === currentHash && state.cachedExport.pdfDoc) {
+      exportDoc = state.cachedExport.pdfDoc;
+    } else {
+      const freshBytes = await fetchQuotationPdfBytes(payload);
+      if (!isPdfBytesValid(freshBytes)) {
+        throw new Error('Generated PDF bytes failed validation.');
+      }
+      const loadingTask = pdfjsLib.getDocument({
+        data: new Uint8Array(freshBytes),
+        cMapUrl: 'lib/cmaps/',
+        cMapPacked: true,
+        standardFontDataUrl: 'lib/standard_fonts/'
+      });
+      exportDoc = await loadingTask.promise;
+      state.cachedExport = { hash: currentHash, bytes: new Uint8Array(freshBytes), pdfDoc: exportDoc };
     }
 
-    const loadingTask = pdfjsLib.getDocument({
-      data: new Uint8Array(freshBytes),
-      cMapUrl: 'lib/cmaps/',
-      cMapPacked: true,
-      standardFontDataUrl: 'lib/standard_fonts/'
-    });
-
-    const exportDoc = await loadingTask.promise;
     const page = await exportDoc.getPage(state.currentPageNum);
     const offscreenCanvas = document.createElement('canvas');
     const offCtx = offscreenCanvas.getContext('2d');

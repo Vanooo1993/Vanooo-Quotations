@@ -23,7 +23,7 @@ const TEMPLATE_CONFIGS = {
     hasDelivery: true,
     isInventoryEditable: false,
     nameBox: { mask: { x: 232, y: 1004, w: 135, h: 22 }, text: { x: 235, y: 1010, size: 12 } },
-    priceBox: { mask: { x: 232, y: 964, w: 135, h: 24 }, text: { x: 235, y: 967, size: 14 } },
+    priceBox: { mask: { x: 232, y: 955, w: 135, h: 35 }, text: { x: 235, y: 967, size: 14 } },
     refBox: { mask: { x: 15, y: 928, w: 120, h: 18 }, text: { x: 25, y: 934, size: 9.5 } },
     dateVolBox: { mask: { x: 585, y: 1054, w: 165, h: 22 }, text: { x: 590, y: 1061, size: 10.5 } },
     milDurBox: { mask: { x: 462, y: 1033, w: 230, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
@@ -40,7 +40,7 @@ const TEMPLATE_CONFIGS = {
     hasDelivery: true,
     isInventoryEditable: false,
     nameBox: { mask: { x: 232, y: 974, w: 135, h: 22 }, text: { x: 235, y: 980, size: 12 } },
-    priceBox: { mask: { x: 232, y: 933, w: 135, h: 24 }, text: { x: 235, y: 937, size: 14 } },
+    priceBox: { mask: { x: 232, y: 924, w: 135, h: 35 }, text: { x: 235, y: 937, size: 14 } },
     refBox: { mask: { x: 15, y: 896, w: 120, h: 18 }, text: { x: 27, y: 902, size: 9.5 } },
     dateVolBox: { mask: { x: 585, y: 1054, w: 165, h: 22 }, text: { x: 590, y: 1061, size: 10.5 } },
     milDurBox: { mask: { x: 462, y: 1033, w: 230, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
@@ -392,6 +392,20 @@ function formatMoney(val) {
   return num.toFixed(2);
 }
 
+// In-memory template buffer cache to avoid repeated synchronous disk reads
+const TEMPLATE_BUFFERS = new Map();
+
+function getTemplateBuffer(templateDir, templateName) {
+  if (!TEMPLATE_BUFFERS.has(templateName)) {
+    const templatePath = path.join(templateDir, templateName);
+    if (!fs.existsSync(templatePath)) {
+      throw new Error(`Template PDF file not found: ${templateName}`);
+    }
+    TEMPLATE_BUFFERS.set(templateName, fs.readFileSync(templatePath));
+  }
+  return TEMPLATE_BUFFERS.get(templateName);
+}
+
 async function generateQuotation(data, templateDir = './templates_pdf') {
   const templateName = data.template || 'STANDARD.MASTER (1).pdf';
   const cfg = TEMPLATE_CONFIGS[templateName];
@@ -399,12 +413,7 @@ async function generateQuotation(data, templateDir = './templates_pdf') {
     throw new Error(`Unknown template identifier: ${templateName}`);
   }
 
-  const templatePath = path.join(templateDir, templateName);
-  if (!fs.existsSync(templatePath)) {
-    throw new Error(`Template PDF file not found: ${templateName}`);
-  }
-
-  const pdfBytes = fs.readFileSync(templatePath);
+  const pdfBytes = getTemplateBuffer(templateDir, templateName);
   const pdfDoc = await PDFDocument.load(pdfBytes);
   const page = pdfDoc.getPages()[0];
   const { width, height } = page.getSize();

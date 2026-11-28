@@ -64,11 +64,17 @@ const server = http.createServer(async (req, res) => {
   // API: Generate PDF
   if (req.method === 'POST' && pathname === '/api/generate-pdf') {
     let body = '';
+    let isClientDisconnected = false;
+    res.on('close', () => {
+      if (!res.writableEnded) isClientDisconnected = true;
+    });
     req.on('data', chunk => { body += chunk; });
     req.on('end', async () => {
+      if (isClientDisconnected) return;
       try {
         const data = JSON.parse(body || '{}');
         const pdfBytes = await generateQuotation(data, TEMPLATES_DIR);
+        if (isClientDisconnected || res.writableEnded) return;
 
         if (!pdfBytes || pdfBytes.length < 100) {
           throw new Error('Generated PDF is empty or invalid.');
@@ -92,6 +98,7 @@ const server = http.createServer(async (req, res) => {
         });
         res.end(buf);
       } catch (err) {
+        if (isClientDisconnected || res.writableEnded) return;
         console.error('Error generating PDF:', err);
         res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify({ error: err.message || 'Failed to generate PDF' }));
@@ -100,7 +107,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Serve template PDFs directly if requested
+  // Serve template PDFs directly if requested (with HTTP caching)
   if (pathname.startsWith('/templates/')) {
     const filename = pathname.replace('/templates/', '');
     const safePath = path.join(TEMPLATES_DIR, path.basename(filename));
@@ -108,7 +115,8 @@ const server = http.createServer(async (req, res) => {
       const stat = fs.statSync(safePath);
       res.writeHead(200, {
         'Content-Type': 'application/pdf',
-        'Content-Length': stat.size
+        'Content-Length': stat.size,
+        'Cache-Control': 'public, max-age=86400'
       });
       fs.createReadStream(safePath).pipe(res);
       return;
@@ -125,7 +133,11 @@ const server = http.createServer(async (req, res) => {
   if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-    res.writeHead(200, { 'Content-Type': contentType });
+    const isHtml = ext === '.html';
+    res.writeHead(200, {
+      'Content-Type': contentType,
+      'Cache-Control': isHtml ? 'no-cache' : 'public, max-age=86400'
+    });
     fs.createReadStream(filePath).pipe(res);
   } else {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
