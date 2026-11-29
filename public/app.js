@@ -34,6 +34,7 @@ const TEMPLATE_CONFIGS = {
     isInventoryEditable: false,
     nameBox: { mask: { x: 233, y: 999, w: 140, h: 30 }, text: { x: 235, y: 1010, size: 12 } },
     priceBox: { mask: { x: 233, y: 958, w: 140, h: 35 }, text: { x: 235, y: 967, size: 14 } },
+    customerBoxDivider: { x1: 225, x2: 376, y: 992.8, thickness: 1.15 },
     refBox: { mask: { x: 18, y: 927, w: 105, h: 20 }, text: { x: 25, y: 934, size: 9.5 } },
     dateVolBox: { mask: { x: 592, y: 1054, w: 158, h: 22 }, text: { x: 597, y: 1061, size: 10.5 } },
     milDurBox: { mask: { x: 466, y: 1033, w: 226, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
@@ -51,6 +52,7 @@ const TEMPLATE_CONFIGS = {
     isInventoryEditable: false,
     nameBox: { mask: { x: 233, y: 969, w: 140, h: 30 }, text: { x: 235, y: 980, size: 12 } },
     priceBox: { mask: { x: 233, y: 928, w: 140, h: 35 }, text: { x: 235, y: 937, size: 14 } },
+    customerBoxDivider: { x1: 228.5, x2: 380, y: 962.8, thickness: 1.15 },
     refBox: { mask: { x: 18, y: 895, w: 105, h: 20 }, text: { x: 27, y: 902, size: 9.5 } },
     dateVolBox: { mask: { x: 592, y: 1054, w: 158, h: 22 }, text: { x: 597, y: 1061, size: 10.5 } },
     milDurBox: { mask: { x: 466, y: 1033, w: 226, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
@@ -200,9 +202,23 @@ function formatDate(dateStr) {
 
 function formatMoney(val) {
   if (val === undefined || val === null || String(val).trim() === '') return null;
-  const num = Number(val);
+  const rawStr = String(val).trim().replace(/,/g, '');
+  const num = parseFloat(rawStr);
   if (isNaN(num) || num < 0) return null;
-  return num.toFixed(2);
+
+  if (rawStr.includes('.')) {
+    const parts = rawStr.split('.');
+    const dec = parts[1];
+    if (dec === '' || /^0+$/.test(dec)) {
+      return String(Math.round(num));
+    }
+    if (dec.length === 1) {
+      return `${parts[0]}.${dec}0`;
+    }
+    return `${parts[0]}.${dec}`;
+  }
+
+  return num % 1 === 0 ? String(Math.round(num)) : num.toFixed(2);
 }
 
 function wrapTextCanvas(ctx, text, maxWidth) {
@@ -2391,12 +2407,15 @@ function showReviewModal() {
   if (isHourly) {
     priceRows = `<tr><th>Pricing</th><td><span class="val-present">Fixed hourly rates (as shown on template)</span></td></tr>`;
   } else if (isDual) {
+    const f1 = formatMoney(d.oneManPrice);
+    const f2 = formatMoney(d.twoPeoplePrice);
     priceRows = `
-      <tr><th>ONE MAN price</th><td>${renderVal(d.oneManPrice, '£')}</td></tr>
-      <tr><th>TWO PEOPLE price</th><td>${renderVal(d.twoPeoplePrice, '£')}</td></tr>
+      <tr><th>ONE MAN price</th><td>${renderVal(f1, '£')}</td></tr>
+      <tr><th>TWO PEOPLE price</th><td>${renderVal(f2, '£')}</td></tr>
     `;
   } else {
-    priceRows = `<tr><th>${isDisposal ? 'Total disposal price' : 'Removal Service price'}</th><td>${renderVal(d.price, '£')}</td></tr>`;
+    const fp = formatMoney(d.price);
+    priceRows = `<tr><th>${isDisposal ? 'Total disposal price' : 'Removal Service price'}</th><td>${renderVal(fp, '£')}</td></tr>`;
   }
 
   let durationText = '';
