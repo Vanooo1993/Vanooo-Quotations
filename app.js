@@ -26,6 +26,31 @@ const MIME_TYPES = {
   '.woff2': 'font/woff2'
 };
 
+// In-memory cache for clean template base PDFs (with approved baseline repairs)
+const BASE_PDF_CACHE = new Map();
+
+async function getBasePdfBuffer(templateName) {
+  const normName = findTemplateFile(TEMPLATES_DIR, templateName) || templateName;
+  if (BASE_PDF_CACHE.has(normName)) {
+    return BASE_PDF_CACHE.get(normName);
+  }
+  const bytes = await generateQuotation({ template: normName, forPreview: true }, TEMPLATES_DIR);
+  const buf = Buffer.from(bytes);
+  BASE_PDF_CACHE.set(normName, buf);
+  return buf;
+}
+
+// Background pre-warming of all 9 template base PDFs into memory
+(async () => {
+  for (const t of TEMPLATES) {
+    try {
+      await getBasePdfBuffer(t);
+    } catch (e) {
+      console.warn('Base PDF pre-warming skipped for', t, e.message);
+    }
+  }
+})();
+
 function servePdfBuffer(req, res, buf) {
   const total = buf.length;
   const range = req.headers.range;
@@ -143,6 +168,25 @@ const server = http.createServer(async (req, res) => {
         res.end(JSON.stringify({ error: err.message || 'Failed to generate PDF' }));
       }
     });
+    return;
+  }
+
+  // API: Serve pre-rendered clean template base PDF (with all approved baseline masks & static repairs)
+  if (req.method === 'GET' && pathname === '/api/template-base-pdf') {
+    const templateName = url.searchParams.get('name');
+    if (!templateName) {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Missing template name parameter.' }));
+      return;
+    }
+    try {
+      const buf = await getBasePdfBuffer(templateName);
+      servePdfBuffer(req, res, buf);
+    } catch (err) {
+      console.error('Error generating template base PDF:', err);
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: err.message || 'Failed to generate template base.' }));
+    }
     return;
   }
 

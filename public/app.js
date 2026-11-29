@@ -32,9 +32,9 @@ const TEMPLATE_CONFIGS = {
     hasInventory: true,
     hasDelivery: true,
     isInventoryEditable: false,
-    nameBox: { mask: { x: 234, y: 1006, w: 131, h: 18 }, text: { x: 235, y: 1010, size: 12 } },
-    priceBox: { mask: { x: 234, y: 957, w: 131, h: 22 }, text: { x: 235, y: 967, size: 14 } },
-    refBox: { mask: { x: 20, y: 928, w: 105, h: 16 }, text: { x: 25, y: 934, size: 9.5 } },
+    nameBox: { mask: { x: 233, y: 999, w: 140, h: 30 }, text: { x: 235, y: 1010, size: 12 } },
+    priceBox: { mask: { x: 233, y: 958, w: 140, h: 35 }, text: { x: 235, y: 967, size: 14 } },
+    refBox: { mask: { x: 18, y: 927, w: 105, h: 20 }, text: { x: 25, y: 934, size: 9.5 } },
     dateVolBox: { mask: { x: 592, y: 1054, w: 158, h: 22 }, text: { x: 597, y: 1061, size: 10.5 } },
     milDurBox: { mask: { x: 466, y: 1033, w: 226, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
     fromBox: { mask: { x: 465, y: 968, w: 265, h: 42 }, text: { x: 469, y: 994, size: 13.5 } },
@@ -49,9 +49,9 @@ const TEMPLATE_CONFIGS = {
     hasInventory: true,
     hasDelivery: true,
     isInventoryEditable: false,
-    nameBox: { mask: { x: 234, y: 976, w: 131, h: 18 }, text: { x: 235, y: 980, size: 12 } },
-    priceBox: { mask: { x: 234, y: 926, w: 131, h: 22 }, text: { x: 235, y: 937, size: 14 } },
-    refBox: { mask: { x: 20, y: 896, w: 105, h: 16 }, text: { x: 27, y: 902, size: 9.5 } },
+    nameBox: { mask: { x: 233, y: 969, w: 140, h: 30 }, text: { x: 235, y: 980, size: 12 } },
+    priceBox: { mask: { x: 233, y: 928, w: 140, h: 35 }, text: { x: 235, y: 937, size: 14 } },
+    refBox: { mask: { x: 18, y: 895, w: 105, h: 20 }, text: { x: 27, y: 902, size: 9.5 } },
     dateVolBox: { mask: { x: 592, y: 1054, w: 158, h: 22 }, text: { x: 597, y: 1061, size: 10.5 } },
     milDurBox: { mask: { x: 466, y: 1033, w: 226, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
     fromBox: { mask: { x: 465, y: 968, w: 265, h: 42 }, text: { x: 469, y: 994, size: 13.5 } },
@@ -68,7 +68,7 @@ const TEMPLATE_CONFIGS = {
     isInventoryEditable: true,
     nameBox: { mask: null, text: { centerX: 148, y: 974, size: 12.5 } },
     priceBox: { mask: null, text: { centerX: 347, y: 974, size: 14 } },
-    refBox: { mask: { x: 18, y: 934, w: 105, h: 16 }, text: { x: 22, y: 942, size: 9.5 } },
+    refBox: { mask: { x: 16, y: 934, w: 105, h: 20 }, text: { x: 22, y: 942, size: 9.5 } },
     dateVolBox: { mask: { x: 592, y: 1054, w: 158, h: 22 }, text: { x: 597, y: 1061, size: 10.5 } },
     milDurBox: { mask: { x: 466, y: 1033, w: 226, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
     fromBox: { mask: { x: 465, y: 968, w: 265, h: 42 }, text: { x: 469, y: 994, size: 13.5 } },
@@ -85,7 +85,7 @@ const TEMPLATE_CONFIGS = {
     isInventoryEditable: true,
     nameBox: { mask: null, text: { centerX: 148, y: 953, size: 12.5 } },
     priceBox: { mask: null, text: { centerX: 347, y: 952, size: 14 } },
-    refBox: { mask: { x: 18, y: 911, w: 105, h: 16 }, text: { x: 21, y: 919, size: 9.5 } },
+    refBox: { mask: { x: 16, y: 911, w: 105, h: 20 }, text: { x: 21, y: 919, size: 9.5 } },
     dateVolBox: { mask: { x: 592, y: 1054, w: 158, h: 22 }, text: { x: 597, y: 1061, size: 10.5 } },
     milDurBox: { mask: { x: 466, y: 1033, w: 226, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
     fromBox: { mask: { x: 465, y: 968, w: 265, h: 42 }, text: { x: 469, y: 994, size: 13.5 } },
@@ -103,7 +103,7 @@ const TEMPLATE_CONFIGS = {
     nameBox: { mask: null, text: { x: 45, y: 970, size: 11 } },
     oneManBox: { mask: null, text: { x: 200, y: 970, size: 13 } },
     twoPeopleBox: { mask: null, text: { x: 330, y: 970, size: 13 } },
-    refBox: { mask: { x: 10, y: 932, w: 105, h: 16 }, text: { x: 14, y: 938, size: 9.5 } },
+    refBox: { mask: { x: 10, y: 931, w: 105, h: 20 }, text: { x: 14, y: 938, size: 9.5 } },
     dateVolBox: { mask: { x: 592, y: 1054, w: 158, h: 22 }, text: { x: 597, y: 1061, size: 10.5 } },
     milDurBox: { mask: { x: 466, y: 1033, w: 226, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
     fromBox: { mask: { x: 465, y: 968, w: 265, h: 42 }, text: { x: 469, y: 994, size: 13.5 } },
@@ -121,7 +121,7 @@ const TEMPLATE_CONFIGS = {
     nameBox: { mask: null, text: { x: 45, y: 950, size: 11 } },
     oneManBox: { mask: null, text: { x: 200, y: 950, size: 13 } },
     twoPeopleBox: { mask: null, text: { x: 330, y: 950, size: 13 } },
-    refBox: { mask: { x: 12, y: 908, w: 105, h: 16 }, text: { x: 17, y: 915, size: 9.5 } },
+    refBox: { mask: { x: 12, y: 908, w: 105, h: 20 }, text: { x: 17, y: 915, size: 9.5 } },
     dateVolBox: { mask: { x: 610, y: 1054, w: 135, h: 22 }, text: { x: 614, y: 1061, size: 10.5 } },
     milDurBox: { mask: { x: 480, y: 1033, w: 215, h: 20 }, text: { x: 487, y: 1040, size: 10 } },
     fromBox: { mask: { x: 475, y: 968, w: 255, h: 42 }, text: { x: 479, y: 994, size: 13.5 } },
@@ -172,7 +172,7 @@ const TEMPLATE_CONFIGS = {
       mask: { x: 322, y: 768, w: 100, h: 22 },
       text: { x: 330, y: 774, size: 13.5 }
     },
-    refBox: { mask: { x: 38, y: 733, w: 100, h: 16 }, text: { x: 43, y: 740, size: 9.5 } },
+    refBox: { mask: { x: 38, y: 733, w: 100, h: 18 }, text: { x: 43, y: 740, size: 9.5 } },
     colDetailsPanel: { mask: { x: 486, y: 792, w: 80, h: 22 } },
     servicesBox: { mask: { x: 20, y: 555, w: 440, h: 135 }, startY: 660.8, defaultX: 28, defaultW: 415, defaultH: 135, defaultFontSize: 13.0 },
     invBox: { mask: { x: 138, y: 475, w: 280, h: 48 }, text: { x: 145, y: 516, size: 11 }, maxLines: 4 },
@@ -239,9 +239,9 @@ async function getOrLoadTemplateBase(templateName) {
     const isDisposal = templateName.includes('DISPOSAL');
     const pageHeight = isDisposal ? 1152 : 1179;
     const width = 768;
-    const cfg = TEMPLATE_CONFIGS[templateName];
 
-    const safeUrl = `/api/template-pdf?name=${encodeURIComponent(templateName)}`;
+    // Fetch the pre-rendered pristine base PDF (with all approved baseline masks & static repairs)
+    const safeUrl = `/api/template-base-pdf?name=${encodeURIComponent(templateName)}`;
     const loadingTask = pdfjsLib.getDocument({
       url: safeUrl,
       disableRange: true,
@@ -253,8 +253,9 @@ async function getOrLoadTemplateBase(templateName) {
 
     const pdfDoc = await loadingTask.promise;
     const page = await pdfDoc.getPage(1);
+    const vp1 = page.getViewport({ scale: 1.0 });
 
-    const dpr = 2.0; // High resolution base canvas for pristine sharpness
+    const dpr = 2.0; // High resolution base canvas for retina sharpness
     const viewport = page.getViewport({ scale: dpr });
     const offCanvas = document.createElement('canvas');
     offCanvas.width = Math.floor(viewport.width);
@@ -267,55 +268,9 @@ async function getOrLoadTemplateBase(templateName) {
       viewport: viewport
     }).promise;
 
-    // Apply permanent template corrections & clean masks onto the cached base canvas:
-    offCtx.save();
-    offCtx.scale(dpr, dpr);
-
-    // 1. Optional services table correction (for all 8 non-disposal templates)
-    if (!isDisposal) {
-      offCtx.fillStyle = '#ffffff';
-      offCtx.fillRect(61, pageHeight - 340, 175, 17);
-      offCtx.fillStyle = '#14141f';
-      offCtx.font = '11px "Helvetica Neue", Helvetica, Arial, sans-serif';
-      offCtx.textBaseline = 'alphabetic';
-      offCtx.fillText('Triple wardrobe dismantling', 64, pageHeight - 327.5);
-    }
-
-    // 2. Clean mask over default Included Services area
-    const svcMask = isDisposal ? { x: 20, y: 555, w: 440, h: 135 } : { x: 20, y: 665, w: 440, h: 185 };
-    offCtx.fillStyle = '#ffffff';
-    offCtx.fillRect(svcMask.x, pageHeight - svcMask.y - svcMask.h, svcMask.w, svcMask.h);
-
-    // 3. Clean mask over Inventory area
-    if (templateName.startsWith('STANDARD')) {
-      offCtx.fillStyle = '#ffffff';
-      offCtx.fillRect(30, pageHeight - 595 - 32, 405, 32);
-    } else if (isDisposal) {
-      offCtx.fillStyle = '#ffffff';
-      offCtx.fillRect(138, pageHeight - 475 - 48, 280, 48);
-      // Disposal collection details repairs
-      offCtx.fillStyle = '#f4f1fc';
-      offCtx.fillRect(486, pageHeight - 792 - 22, 80, 22);
-      // Restored lines
-      offCtx.strokeStyle = '#7265c0';
-      offCtx.lineWidth = 1.2;
-      offCtx.beginPath();
-      offCtx.moveTo(26, pageHeight - 751.5);
-      offCtx.lineTo(425, pageHeight - 751.5);
-      offCtx.stroke();
-      offCtx.beginPath();
-      offCtx.moveTo(492, pageHeight - 782);
-      offCtx.lineTo(723, pageHeight - 782);
-      offCtx.stroke();
-    } else if (cfg && cfg.hasInventory && cfg.isInventoryEditable) {
-      offCtx.fillStyle = '#ffffff';
-      offCtx.fillRect(40, pageHeight - 670, 385, 84);
-    }
-
-    offCtx.restore();
-
     return {
       baseCanvas: offCanvas,
+      vp1,
       width,
       height: pageHeight,
       pdfDoc
@@ -1217,7 +1172,7 @@ async function renderCurrentPage() {
 
   // 2. Draw live quotation text fields on top
   const formData = getFormData();
-  drawQuotationFieldsOnCanvas(ctx, formData, pageHeight, t);
+  drawQuotationFieldsOnCanvas(ctx, formData, baseData, t);
 
   // 3. Update overlay positions & page indicators
   el.pageIndicator.textContent = `${state.currentPageNum} / ${state.totalPageCount}`;
@@ -1275,30 +1230,24 @@ async function renderPdfJsPage(pdfDoc, pageNum) {
   el.liveInventoryOverlay.classList.add('hidden');
 }
 
-function drawQuotationFieldsOnCanvas(ctx, data, pageHeight, templateName) {
+function drawQuotationFieldsOnCanvas(ctx, data, baseData, templateName) {
   const isDisposal = templateName.includes('DISPOSAL');
   const isHourly = templateName.includes('HOURLY');
   const isAff = templateName.includes('AFF');
 
   const navyColor = '#170d5c';
   const orangeColor = isAff ? '#ff913b' : '#d9882f';
-  const purpleLineColor = '#7265c0';
-  const moveCardBg = '#ece8f5';
-  const dispCardBg = '#f4f1fc';
-  const white = '#ffffff';
 
   const cfg = TEMPLATE_CONFIGS[templateName];
   if (!cfg) return;
 
+  const vp1 = baseData.vp1;
+  const toPt = (x, y) => vp1.convertToViewportPoint(x, y);
+
   ctx.textBaseline = 'alphabetic';
 
-  // 1. Customer Name
+  // 1. Customer Name (Bold in all templates that accept customer name, 100% transparent background)
   if (cfg.hasName && cfg.nameBox) {
-    if (cfg.nameBox.mask) {
-      const m = cfg.nameBox.mask;
-      ctx.fillStyle = white;
-      ctx.fillRect(m.x, pageHeight - m.y - m.h, m.w, m.h);
-    }
     const custName = (data.customerName || '').trim();
     if (custName) {
       const t = cfg.nameBox.text;
@@ -1313,27 +1262,14 @@ function drawQuotationFieldsOnCanvas(ctx, data, pageHeight, templateName) {
       if (t.centerX) {
         textX = Math.round(t.centerX - ctx.measureText(custName).width / 2);
       }
+      const [cx, cy] = toPt(textX, t.y);
       ctx.fillStyle = navyColor;
-      ctx.fillText(custName, textX, pageHeight - t.y);
-    }
-    if (cfg.nameBox.underline) {
-      const u = cfg.nameBox.underline;
-      ctx.strokeStyle = purpleLineColor;
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(u.x1, pageHeight - u.y);
-      ctx.lineTo(u.x2, pageHeight - u.y);
-      ctx.stroke();
+      ctx.fillText(custName, cx, cy);
     }
   }
 
-  // 2. Prices
+  // 2. Prices (Bold, 100% transparent background)
   if (cfg.type === 'single' || cfg.type === 'disposal') {
-    if (cfg.priceBox && cfg.priceBox.mask) {
-      const m = cfg.priceBox.mask;
-      ctx.fillStyle = white;
-      ctx.fillRect(m.x, pageHeight - m.y - m.h, m.w, m.h);
-    }
     const formatted = formatMoney(data.price);
     if (formatted !== null && cfg.priceBox && cfg.priceBox.text) {
       const t = cfg.priceBox.text;
@@ -1343,92 +1279,40 @@ function drawQuotationFieldsOnCanvas(ctx, data, pageHeight, templateName) {
       if (t.centerX) {
         textX = Math.round(t.centerX - ctx.measureText(priceStr).width / 2);
       }
+      const [cx, cy] = toPt(textX, t.y);
       ctx.fillStyle = orangeColor;
-      ctx.fillText(priceStr, textX, pageHeight - t.y);
-    }
-    if (cfg.priceBox && cfg.priceBox.rightBorder) {
-      const rb = cfg.priceBox.rightBorder;
-      ctx.strokeStyle = purpleLineColor;
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(rb.x, pageHeight - rb.y1);
-      ctx.lineTo(rb.x, pageHeight - rb.y2);
-      ctx.stroke();
-    }
-    if (cfg.priceBox && cfg.priceBox.bottomLine) {
-      const bl = cfg.priceBox.bottomLine;
-      ctx.strokeStyle = purpleLineColor;
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(bl.x1, pageHeight - bl.y);
-      ctx.lineTo(bl.x2, pageHeight - bl.y);
-      ctx.stroke();
+      ctx.fillText(priceStr, cx, cy);
     }
   } else if (cfg.type === 'dual') {
-    if (cfg.oneManBox && cfg.oneManBox.mask) {
-      const m1 = cfg.oneManBox.mask;
-      ctx.fillStyle = white;
-      ctx.fillRect(m1.x, pageHeight - m1.y - m1.h, m1.w, m1.h);
-    }
-    if (cfg.twoPeopleBox && cfg.twoPeopleBox.mask) {
-      const m2 = cfg.twoPeopleBox.mask;
-      ctx.fillStyle = white;
-      ctx.fillRect(m2.x, pageHeight - m2.y - m2.h, m2.w, m2.h);
-    }
     const f1 = formatMoney(data.oneManPrice);
     if (f1 !== null && cfg.oneManBox && cfg.oneManBox.text) {
       ctx.font = `bold ${cfg.oneManBox.text.size}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
       ctx.fillStyle = orangeColor;
-      ctx.fillText(`£${f1}`, cfg.oneManBox.text.x, pageHeight - cfg.oneManBox.text.y);
+      const [cx, cy] = toPt(cfg.oneManBox.text.x, cfg.oneManBox.text.y);
+      ctx.fillText(`£${f1}`, cx, cy);
     }
     const f2 = formatMoney(data.twoPeoplePrice);
     if (f2 !== null && cfg.twoPeopleBox && cfg.twoPeopleBox.text) {
       ctx.font = `bold ${cfg.twoPeopleBox.text.size}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
       ctx.fillStyle = orangeColor;
-      ctx.fillText(`£${f2}`, cfg.twoPeopleBox.text.x, pageHeight - cfg.twoPeopleBox.text.y);
-    }
-    if (cfg.oneManBox && cfg.oneManBox.underline) {
-      const u = cfg.oneManBox.underline;
-      ctx.strokeStyle = purpleLineColor;
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(u.x1, pageHeight - u.y);
-      ctx.lineTo(u.x2, pageHeight - u.y);
-      ctx.stroke();
-    }
-    if (cfg.twoPeopleBox && cfg.twoPeopleBox.underline) {
-      const u = cfg.twoPeopleBox.underline;
-      ctx.strokeStyle = purpleLineColor;
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(u.x1, pageHeight - u.y);
-      ctx.lineTo(u.x2, pageHeight - u.y);
-      ctx.stroke();
+      const [cx, cy] = toPt(cfg.twoPeopleBox.text.x, cfg.twoPeopleBox.text.y);
+      ctx.fillText(`£${f2}`, cx, cy);
     }
   }
 
-  // 3. Reference (non-hourly)
+  // 3. Reference (non-hourly templates only; cleanly absent when empty)
   if (!isHourly && cfg.refBox && cfg.refBox.text) {
-    if (cfg.refBox.mask) {
-      const m = cfg.refBox.mask;
-      ctx.fillStyle = white;
-      ctx.fillRect(m.x, pageHeight - m.y - m.h, m.w, m.h);
-    }
     const refVal = (data.reference || '').trim();
     if (refVal) {
       ctx.font = `${cfg.refBox.text.size}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
       ctx.fillStyle = navyColor;
-      ctx.fillText(`Ref: ${refVal}`, cfg.refBox.text.x, pageHeight - cfg.refBox.text.y);
+      const [cx, cy] = toPt(cfg.refBox.text.x, cfg.refBox.text.y);
+      ctx.fillText(`Ref: ${refVal}`, cx, cy);
     }
   }
 
   // 4. Move Details (non-disposal)
   if (!isDisposal && cfg.dateVolBox && cfg.milDurBox) {
-    // Date & Volume
-    const dvm = cfg.dateVolBox.mask;
-    ctx.fillStyle = moveCardBg;
-    ctx.fillRect(dvm.x, pageHeight - dvm.y - dvm.h, dvm.w, dvm.h);
-
     const formattedDate = formatDate(data.date);
     const hasVol = data.volume !== undefined && data.volume !== null && String(data.volume).trim() !== '';
     const volText = hasVol ? `${String(data.volume).trim()} m³` : '';
@@ -1438,7 +1322,7 @@ function drawQuotationFieldsOnCanvas(ctx, data, pageHeight, templateName) {
     else if (formattedDate) dvCombined = formattedDate;
     else if (volText) dvCombined = volText;
 
-    if (dvCombined) {
+    if (dvCombined && cfg.dateVolBox.text) {
       let dvSize = cfg.dateVolBox.text.size;
       const maxDvW = 745 - cfg.dateVolBox.text.x;
       ctx.font = `bold ${dvSize}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
@@ -1447,13 +1331,9 @@ function drawQuotationFieldsOnCanvas(ctx, data, pageHeight, templateName) {
         ctx.font = `bold ${dvSize}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
       }
       ctx.fillStyle = navyColor;
-      ctx.fillText(dvCombined, cfg.dateVolBox.text.x, pageHeight - cfg.dateVolBox.text.y);
+      const [cx, cy] = toPt(cfg.dateVolBox.text.x, cfg.dateVolBox.text.y);
+      ctx.fillText(dvCombined, cx, cy);
     }
-
-    // Mileage & Duration
-    const mdm = cfg.milDurBox.mask;
-    ctx.fillStyle = moveCardBg;
-    ctx.fillRect(mdm.x, pageHeight - mdm.y - mdm.h, mdm.w, mdm.h);
 
     const hasMileage = data.mileage !== undefined && data.mileage !== null && String(data.mileage).trim() !== '';
     const milVal = hasMileage ? Number(data.mileage) : null;
@@ -1472,16 +1352,14 @@ function drawQuotationFieldsOnCanvas(ctx, data, pageHeight, templateName) {
     else if (milText) mdCombined = milText;
     else if (durText) mdCombined = durText;
 
-    if (mdCombined) {
+    if (mdCombined && cfg.milDurBox.text) {
       ctx.font = `${cfg.milDurBox.text.size}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
       ctx.fillStyle = navyColor;
-      ctx.fillText(mdCombined, cfg.milDurBox.text.x, pageHeight - cfg.milDurBox.text.y);
+      const [cx, cy] = toPt(cfg.milDurBox.text.x, cfg.milDurBox.text.y);
+      ctx.fillText(mdCombined, cx, cy);
     }
 
-    // FROM
-    const fm = cfg.fromBox.mask;
-    ctx.fillStyle = moveCardBg;
-    ctx.fillRect(fm.x, pageHeight - fm.y - fm.h, fm.w, fm.h);
+    // FROM (Collection Location + Access - bold)
     const fromLoc = (data.collectionLocation || '').trim();
     const fromAcc = (data.collectionAccess || '').trim();
     let fromCombined = '';
@@ -1489,21 +1367,20 @@ function drawQuotationFieldsOnCanvas(ctx, data, pageHeight, templateName) {
     else if (fromLoc) fromCombined = fromLoc;
     else if (fromAcc) fromCombined = fromAcc;
 
-    if (fromCombined) {
+    if (fromCombined && cfg.fromBox && cfg.fromBox.text) {
       ctx.font = `bold ${cfg.fromBox.text.size}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
       ctx.fillStyle = navyColor;
-      const lines = wrapTextCanvas(ctx, fromCombined, fm.w - 10);
-      let cy = pageHeight - cfg.fromBox.text.y;
+      const maxW = cfg.fromBox.mask ? cfg.fromBox.mask.w - 10 : 255;
+      const lines = wrapTextCanvas(ctx, fromCombined, maxW);
+      let curY = cfg.fromBox.text.y;
       for (const l of lines.slice(0, 2)) {
-        ctx.fillText(l, cfg.fromBox.text.x, cy);
-        cy += 16;
+        const [cx, cy] = toPt(cfg.fromBox.text.x, curY);
+        ctx.fillText(l, cx, cy);
+        curY -= 16;
       }
     }
 
-    // TO
-    const tm = cfg.toBox.mask;
-    ctx.fillStyle = moveCardBg;
-    ctx.fillRect(tm.x, pageHeight - tm.y - tm.h, tm.w, tm.h);
+    // TO (Delivery Location + Access - bold)
     const toLoc = (data.deliveryLocation || '').trim();
     const toAcc = (data.deliveryAccess || '').trim();
     let toCombined = '';
@@ -1511,23 +1388,22 @@ function drawQuotationFieldsOnCanvas(ctx, data, pageHeight, templateName) {
     else if (toLoc) toCombined = toLoc;
     else if (toAcc) toCombined = toAcc;
 
-    if (toCombined) {
+    if (toCombined && cfg.toBox && cfg.toBox.text) {
       ctx.font = `bold ${cfg.toBox.text.size}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
       ctx.fillStyle = navyColor;
-      const lines = wrapTextCanvas(ctx, toCombined, tm.w - 10);
-      let cy = pageHeight - cfg.toBox.text.y;
+      const maxW = cfg.toBox.mask ? cfg.toBox.mask.w - 10 : 255;
+      const lines = wrapTextCanvas(ctx, toCombined, maxW);
+      let curY = cfg.toBox.text.y;
       for (const l of lines.slice(0, 2)) {
-        ctx.fillText(l, cfg.toBox.text.x, cy);
-        cy += 16;
+        const [cx, cy] = toPt(cfg.toBox.text.x, curY);
+        ctx.fillText(l, cx, cy);
+        curY -= 16;
       }
     }
   }
 
-  // 5. Disposal Collection Details
+  // 5. Disposal Collection Details (Collection Details order: Postcode/Access -> Estimated Volume -> Date)
   if (isDisposal) {
-    ctx.fillStyle = dispCardBg;
-    ctx.fillRect(486, pageHeight - 792 - 22, 80, 22);
-
     const colLoc = (data.collectionLocation || '').trim();
     const colAcc = (data.collectionAccess || '').trim();
     let colCombined = '';
@@ -1535,40 +1411,40 @@ function drawQuotationFieldsOnCanvas(ctx, data, pageHeight, templateName) {
     else if (colLoc) colCombined = colLoc;
     else if (colAcc) colCombined = colAcc;
 
-    let cy = 854;
+    let curY = 854;
     ctx.fillStyle = navyColor;
     if (colCombined) {
       ctx.font = `bold 13.5px "Helvetica Neue", Helvetica, Arial, sans-serif`;
       const lines = wrapTextCanvas(ctx, colCombined, 225);
       for (const l of lines.slice(0, 2)) {
-        ctx.fillText(l, 486, pageHeight - cy);
-        cy -= 17;
+        const [cx, cy] = toPt(486, curY);
+        ctx.fillText(l, cx, cy);
+        curY -= 17;
       }
     } else {
-      cy -= 17;
+      curY -= 17;
     }
 
     const hasVol = data.volume !== undefined && data.volume !== null && String(data.volume).trim() !== '';
     if (hasVol) {
-      cy -= 3;
+      curY -= 3;
       ctx.font = `bold 11px "Helvetica Neue", Helvetica, Arial, sans-serif`;
-      ctx.fillText(`Estimated Volume: ${String(data.volume).trim()} m³`, 486, pageHeight - cy);
-      cy -= 16;
+      const [cx, cy] = toPt(486, curY);
+      ctx.fillText(`Estimated Volume: ${String(data.volume).trim()} m³`, cx, cy);
+      curY -= 16;
     }
 
     const formattedDate = formatDate(data.date);
     if (formattedDate) {
-      if (!hasVol) cy -= 3;
+      if (!hasVol) curY -= 3;
       ctx.font = `bold 10.5px "Helvetica Neue", Helvetica, Arial, sans-serif`;
-      ctx.fillText(`Date: ${formattedDate}`, 486, pageHeight - cy);
+      const [cx, cy] = toPt(486, curY);
+      ctx.fillText(`Date: ${formattedDate}`, cx, cy);
     }
   }
 
-  // 6. Standard & Standard AFF Property Description Sentence
+  // 6. Standard & Standard AFF Centered Inventory Sentence
   if (templateName.startsWith('STANDARD')) {
-    ctx.fillStyle = white;
-    ctx.fillRect(30, pageHeight - 595 - 32, 405, 32);
-
     let sentence = '';
     let rawDesc = (data.propertyDescription !== undefined ? data.propertyDescription : (data.inventory || '')).trim();
     rawDesc = rawDesc.replace(/[\r\n]+/g, ', ').replace(/\s+/g, ' ').trim();
@@ -1595,8 +1471,9 @@ function drawQuotationFieldsOnCanvas(ctx, data, pageHeight, templateName) {
       }
       const textX = Math.round(inventoryCenterX - textWidth / 2);
       const textY = (cfg.invBox && cfg.invBox.text && cfg.invBox.text.y) || 609;
+      const [cx, cy] = toPt(textX, textY);
       ctx.fillStyle = navyColor;
-      ctx.fillText(sentence, textX, pageHeight - textY);
+      ctx.fillText(sentence, cx, cy);
     }
   }
 }
