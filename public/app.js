@@ -1507,7 +1507,7 @@ const TEMPLATE_DEFAULT_SERVICES_APP = {
   'STANDARD.AFF MASTER.pdf': [
     { text: 'Team of movers including a supervisor.', bold: false, color: 'navy' },
     { text: 'Large Removals Van (25 m³)', bold: false, color: 'navy' },
-    { text: 'Fully insured service', bold: false, color: 'black', italic: false },
+    { text: 'Insured service', bold: false, color: 'navy' },
     { text: 'Regular arrival time updates on moving day', bold: false, color: 'navy' },
     { text: 'Items placed in your designated rooms and positioned as requested', bold: false, color: 'navy' },
     { text: 'Free 72-hour cancellation', bold: false, color: 'navy' }
@@ -1524,7 +1524,7 @@ const TEMPLATE_DEFAULT_SERVICES_APP = {
   'FIXED.AFF MASTER.pdf': [
     { text: 'Team of movers including a supervisor.', bold: false, color: 'navy' },
     { text: 'Large Removals Van (25 m³)', bold: false, color: 'navy' },
-    { text: 'Fully insured service', bold: false, color: 'black', italic: false },
+    { text: 'Insured service', bold: false, color: 'navy' },
     { text: 'Regular arrival time updates on moving day', bold: false, color: 'navy' },
     { text: 'Items placed in your designated rooms and positioned as requested', bold: false, color: 'navy' },
     { text: 'Free 72-hour cancellation', bold: false, color: 'navy' }
@@ -1541,7 +1541,7 @@ const TEMPLATE_DEFAULT_SERVICES_APP = {
   '12 MAN.AFF MASTER.pdf': [
     { text: 'Team of movers including a supervisor.', bold: false, color: 'navy' },
     { text: 'Large Removals Van (25 m³)', bold: false, color: 'navy' },
-    { text: 'Fully insured service', bold: false, color: 'black', italic: false },
+    { text: 'Insured service', bold: false, color: 'navy' },
     { text: 'Regular arrival time updates on moving day', bold: false, color: 'navy' },
     { text: 'Items placed in your designated rooms and positioned as requested', bold: false, color: 'navy' },
     { text: 'Free 72-hour cancellation', bold: false, color: 'navy' }
@@ -1626,8 +1626,8 @@ function buildDynamicDefaultServicesApp(templateName, vanSize, useStandardTeam, 
     services.push({ text: 'Fully insured service', bold: true, color: 'green', italic: true });
     services.push({ text: 'Basic furniture protection (covers, blankets, straps)', bold: true, color: 'green', italic: true });
   } else {
-    const insuredEntry = { text: 'Fully insured service', bold: false, color: 'black', italic: false };
-    const existingIdx = services.findIndex(s => s.text.trim().toLowerCase() === 'fully insured service');
+    const insuredEntry = { text: 'Insured service', bold: false, color: 'navy' };
+    const existingIdx = services.findIndex(s => /^(fully )?insured service$/i.test(s.text.trim()));
     if (existingIdx !== -1) {
       services[existingIdx] = insuredEntry;
     } else {
@@ -1800,10 +1800,6 @@ function renderServicesOverlayList(fontSize, lineSpacing, isDisposal) {
       text.style.color = '#2ea043';
       text.style.fontWeight = item.bold ? 'bold' : 'normal';
       text.style.fontStyle = item.italic ? 'italic' : 'normal';
-    } else if (item.color === 'black') {
-      text.style.color = '#000000';
-      text.style.fontWeight = 'normal';
-      text.style.fontStyle = 'normal';
     }
 
     row.appendChild(check);
@@ -1821,8 +1817,8 @@ function renderServicesOverlayList(fontSize, lineSpacing, isDisposal) {
   // Additional services (fully editable rows with Enter/Backspace support)
   const isAffordable = state.selectedTemplate.includes('AFF');
   added.forEach((svcText, idx) => {
-    // Avoid showing a duplicate "Fully insured service" row on AFF templates
-    if (isAffordable && svcText.trim().toLowerCase() === 'fully insured service') {
+    // Avoid showing a duplicate "Insured service" row on AFF templates
+    if (isAffordable && /^(fully )?insured service$/i.test(svcText.trim())) {
       return;
     }
     const row = document.createElement('div');

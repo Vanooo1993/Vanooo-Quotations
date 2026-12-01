@@ -240,7 +240,7 @@ const TEMPLATE_DEFAULT_SERVICES = {
   'STANDARD.AFF MASTER.pdf': [
     { text: 'Team of movers including a supervisor.', bold: false, color: 'navy' },
     { text: 'Large Removals Van (25 m³)', bold: false, color: 'navy' },
-    { text: 'Fully insured service', bold: false, color: 'black', italic: false },
+    { text: 'Insured service', bold: false, color: 'navy' },
     { text: 'Regular arrival time updates on moving day', bold: false, color: 'navy' },
     { text: 'Items placed in your designated rooms and positioned as requested', bold: false, color: 'navy' },
     { text: 'Free 72-hour cancellation', bold: false, color: 'navy' }
@@ -257,7 +257,7 @@ const TEMPLATE_DEFAULT_SERVICES = {
   'FIXED.AFF MASTER.pdf': [
     { text: 'Team of movers including a supervisor.', bold: false, color: 'navy' },
     { text: 'Large Removals Van (25 m³)', bold: false, color: 'navy' },
-    { text: 'Fully insured service', bold: false, color: 'black', italic: false },
+    { text: 'Insured service', bold: false, color: 'navy' },
     { text: 'Regular arrival time updates on moving day', bold: false, color: 'navy' },
     { text: 'Items placed in your designated rooms and positioned as requested', bold: false, color: 'navy' },
     { text: 'Free 72-hour cancellation', bold: false, color: 'navy' }
@@ -274,7 +274,7 @@ const TEMPLATE_DEFAULT_SERVICES = {
   '12 MAN.AFF MASTER.pdf': [
     { text: 'Team of movers including a supervisor.', bold: false, color: 'navy' },
     { text: 'Large Removals Van (25 m³)', bold: false, color: 'navy' },
-    { text: 'Fully insured service', bold: false, color: 'black', italic: false },
+    { text: 'Insured service', bold: false, color: 'navy' },
     { text: 'Regular arrival time updates on moving day', bold: false, color: 'navy' },
     { text: 'Items placed in your designated rooms and positioned as requested', bold: false, color: 'navy' },
     { text: 'Free 72-hour cancellation', bold: false, color: 'navy' }
@@ -361,8 +361,8 @@ function buildTemplateDefaultServices(templateName, data = {}) {
     services.push({ text: 'Fully insured service', bold: true, color: 'green', italic: true });
     services.push({ text: 'Basic furniture protection (covers, blankets, straps)', bold: true, color: 'green', italic: true });
   } else {
-    const insuredEntry = { text: 'Fully insured service', bold: false, color: 'black', italic: false };
-    const existingIdx = services.findIndex(s => s.text.trim().toLowerCase() === 'fully insured service');
+    const insuredEntry = { text: 'Insured service', bold: false, color: 'navy' };
+    const existingIdx = services.findIndex(s => /^(fully )?insured service$/i.test(s.text.trim()));
     if (existingIdx !== -1) {
       services[existingIdx] = insuredEntry;
     } else {
@@ -790,9 +790,9 @@ async function generateQuotation(data, templateDir = './templates_pdf') {
   const rawAdditionalServices = (data.additionalServices || [])
     .map(s => (typeof s === 'string' ? s : s.text || '').trim())
     .filter(s => s.length > 0);
-  // Avoid duplicate "Fully insured service" entry on AFF templates if already present in default list
+  // Avoid duplicate "Insured service" entry on AFF templates if already present in default list
   const additionalServices = isAff
-    ? rawAdditionalServices.filter(s => s.toLowerCase() !== 'fully insured service')
+    ? rawAdditionalServices.filter(s => !/^(fully )?insured service$/i.test(s))
     : rawAdditionalServices;
 
   const isDisposal = cfg.type === 'disposal';
@@ -839,9 +839,8 @@ async function generateQuotation(data, templateDir = './templates_pdf') {
 
     for (const item of unifiedList) {
       const isGreen = item.color === 'green';
-      const isBlack = item.color === 'black';
       const itemFont = item.bold ? fontBold : fontRegular;
-      const itemColor = isGreen ? rgb(0.18, 0.55, 0.34) : (isBlack ? rgb(0, 0, 0) : navyColor);
+      const itemColor = isGreen ? rgb(0.18, 0.55, 0.34) : navyColor;
 
       if (isDisposal) {
         drawDisposalCheck(page, checkX, cy - 1, navyColor);
