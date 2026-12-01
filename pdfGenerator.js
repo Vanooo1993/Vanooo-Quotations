@@ -48,7 +48,7 @@ const TEMPLATE_CONFIGS = {
     milDurBox: { mask: { x: 466, y: 1033, w: 226, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
     fromBox: { mask: { x: 465, y: 968, w: 265, h: 42 }, text: { x: 469, y: 994, size: 13.5 } },
     toBox: { mask: { x: 465, y: 888, w: 265, h: 42 }, text: { x: 469, y: 914, size: 13.5 } },
-    servicesBox: { mask: { x: 20, y: 665, w: 440, h: 140 }, startY: 786.0, defaultX: 26, defaultW: 415, defaultH: 140, defaultFontSize: 13.0 },
+    servicesBox: { mask: { x: 20, y: 665, w: 440, h: 140 }, startY: 803.0, defaultX: 26, defaultW: 445, defaultH: 155, defaultFontSize: 13.0 },
     addServices: { startY: 658, checkX: 34, textX: 48, size: 10.5 },
     invBox: { mask: { x: 30, y: 595, w: 405, h: 32 }, text: { centerX: 203, y: 609, size: 12 }, maxLines: 1 }
   },
@@ -82,7 +82,7 @@ const TEMPLATE_CONFIGS = {
     milDurBox: { mask: { x: 466, y: 1033, w: 226, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
     fromBox: { mask: { x: 465, y: 968, w: 265, h: 42 }, text: { x: 469, y: 994, size: 13.5 } },
     toBox: { mask: { x: 465, y: 888, w: 265, h: 42 }, text: { x: 469, y: 914, size: 13.5 } },
-    servicesBox: { mask: { x: 20, y: 700, w: 440, h: 140 }, startY: 826.5, defaultX: 26, defaultW: 415, defaultH: 140, defaultFontSize: 13.0 },
+    servicesBox: { mask: { x: 20, y: 700, w: 440, h: 140 }, startY: 836.0, defaultX: 26, defaultW: 445, defaultH: 155, defaultFontSize: 13.0 },
     addServices: { startY: 727, checkX: 34, textX: 48, size: 10.5 },
     invBox: { mask: { x: 40, y: 586, w: 380, h: 84 }, text: { x: 50, y: 655, size: 10.5 }, defaultBounds: { x: 45, y: 590, w: 375, h: 76, fontSize: 10.5, lineSpacing: 1.3 } }
   },
@@ -118,7 +118,7 @@ const TEMPLATE_CONFIGS = {
     milDurBox: { mask: { x: 480, y: 1033, w: 215, h: 20 }, text: { x: 487, y: 1040, size: 10 } },
     fromBox: { mask: { x: 475, y: 968, w: 255, h: 42 }, text: { x: 479, y: 994, size: 13.5 } },
     toBox: { mask: { x: 475, y: 888, w: 255, h: 42 }, text: { x: 479, y: 914, size: 13.5 } },
-    servicesBox: { mask: { x: 20, y: 700, w: 440, h: 140 }, startY: 826.5, defaultX: 26, defaultW: 415, defaultH: 140, defaultFontSize: 13.0 },
+    servicesBox: { mask: { x: 20, y: 700, w: 440, h: 140 }, startY: 836.0, defaultX: 26, defaultW: 445, defaultH: 155, defaultFontSize: 13.0 },
     addServices: { startY: 727, checkX: 34, textX: 48, size: 10.5 },
     invBox: { mask: { x: 40, y: 586, w: 380, h: 84 }, text: { x: 50, y: 655, size: 10.5 }, defaultBounds: { x: 45, y: 590, w: 375, h: 76, fontSize: 10.5, lineSpacing: 1.3 } }
   },
@@ -240,6 +240,7 @@ const TEMPLATE_DEFAULT_SERVICES = {
   'STANDARD.AFF MASTER.pdf': [
     { text: 'Team of movers including a supervisor.', bold: false, color: 'navy' },
     { text: 'Large Removals Van (25 m³)', bold: false, color: 'navy' },
+    { text: 'Fully insured service', bold: false, color: 'black', italic: false },
     { text: 'Regular arrival time updates on moving day', bold: false, color: 'navy' },
     { text: 'Items placed in your designated rooms and positioned as requested', bold: false, color: 'navy' },
     { text: 'Free 72-hour cancellation', bold: false, color: 'navy' }
@@ -256,6 +257,7 @@ const TEMPLATE_DEFAULT_SERVICES = {
   'FIXED.AFF MASTER.pdf': [
     { text: 'Team of movers including a supervisor.', bold: false, color: 'navy' },
     { text: 'Large Removals Van (25 m³)', bold: false, color: 'navy' },
+    { text: 'Fully insured service', bold: false, color: 'black', italic: false },
     { text: 'Regular arrival time updates on moving day', bold: false, color: 'navy' },
     { text: 'Items placed in your designated rooms and positioned as requested', bold: false, color: 'navy' },
     { text: 'Free 72-hour cancellation', bold: false, color: 'navy' }
@@ -272,6 +274,7 @@ const TEMPLATE_DEFAULT_SERVICES = {
   '12 MAN.AFF MASTER.pdf': [
     { text: 'Team of movers including a supervisor.', bold: false, color: 'navy' },
     { text: 'Large Removals Van (25 m³)', bold: false, color: 'navy' },
+    { text: 'Fully insured service', bold: false, color: 'black', italic: false },
     { text: 'Regular arrival time updates on moving day', bold: false, color: 'navy' },
     { text: 'Items placed in your designated rooms and positioned as requested', bold: false, color: 'navy' },
     { text: 'Free 72-hour cancellation', bold: false, color: 'navy' }
@@ -353,10 +356,18 @@ function buildTemplateDefaultServices(templateName, data = {}) {
   const vanText = vanSize ? `Large Removals Van (${vanSize} m³)` : `Large Removals Van`;
   services.push({ text: vanText, bold: false, color: 'navy' });
 
-  // 3. Fully insured & basic furniture protection (Non-affordable only)
+  // 3. Fully insured & basic furniture protection
   if (!isAffordable) {
     services.push({ text: 'Fully insured service', bold: true, color: 'green', italic: true });
     services.push({ text: 'Basic furniture protection (covers, blankets, straps)', bold: true, color: 'green', italic: true });
+  } else {
+    const insuredEntry = { text: 'Fully insured service', bold: false, color: 'black', italic: false };
+    const existingIdx = services.findIndex(s => s.text.trim().toLowerCase() === 'fully insured service');
+    if (existingIdx !== -1) {
+      services[existingIdx] = insuredEntry;
+    } else {
+      services.push(insuredEntry);
+    }
   }
 
   // 4. Remaining standard items
@@ -776,9 +787,13 @@ async function generateQuotation(data, templateDir = './templates_pdf') {
 
   // 8. UNIFIED INCLUDED SERVICES (Default services + Additional included services)
   const defaultServicesList = buildTemplateDefaultServices(templateName, data);
-  const additionalServices = (data.additionalServices || [])
+  const rawAdditionalServices = (data.additionalServices || [])
     .map(s => (typeof s === 'string' ? s : s.text || '').trim())
     .filter(s => s.length > 0);
+  // Avoid duplicate "Fully insured service" entry on AFF templates if already present in default list
+  const additionalServices = isAff
+    ? rawAdditionalServices.filter(s => s.toLowerCase() !== 'fully insured service')
+    : rawAdditionalServices;
 
   const isDisposal = cfg.type === 'disposal';
   const sBox = cfg.servicesBox || {
@@ -824,13 +839,14 @@ async function generateQuotation(data, templateDir = './templates_pdf') {
 
     for (const item of unifiedList) {
       const isGreen = item.color === 'green';
+      const isBlack = item.color === 'black';
       const itemFont = item.bold ? fontBold : fontRegular;
-      const itemColor = isGreen ? rgb(0.18, 0.55, 0.34) : navyColor;
+      const itemColor = isGreen ? rgb(0.18, 0.55, 0.34) : (isBlack ? rgb(0, 0, 0) : navyColor);
 
       if (isDisposal) {
         drawDisposalCheck(page, checkX, cy - 1, navyColor);
       } else {
-        drawCheckmark(page, checkX, cy - 1, isGreen ? itemColor : rgb(0.18, 0.55, 0.34));
+        drawCheckmark(page, checkX, cy - 1, rgb(0.18, 0.55, 0.34));
       }
 
       const lines = wrapText(item.text, maxTextW, itemFont, fSize);

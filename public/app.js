@@ -58,7 +58,7 @@ const TEMPLATE_CONFIGS = {
     milDurBox: { mask: { x: 466, y: 1033, w: 226, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
     fromBox: { mask: { x: 465, y: 968, w: 265, h: 42 }, text: { x: 469, y: 994, size: 13.5 } },
     toBox: { mask: { x: 465, y: 888, w: 265, h: 42 }, text: { x: 469, y: 914, size: 13.5 } },
-    servicesBox: { mask: { x: 20, y: 665, w: 440, h: 140 }, startY: 786.0, defaultX: 26, defaultW: 415, defaultH: 140, defaultFontSize: 13.0 },
+    servicesBox: { mask: { x: 20, y: 665, w: 440, h: 140 }, startY: 803.0, defaultX: 26, defaultW: 445, defaultH: 155, defaultFontSize: 13.0 },
     addServices: { startY: 658, checkX: 34, textX: 48, size: 10.5 },
     invBox: { mask: { x: 30, y: 595, w: 405, h: 32 }, text: { centerX: 203, y: 609, size: 12 }, maxLines: 1 }
   },
@@ -92,7 +92,7 @@ const TEMPLATE_CONFIGS = {
     milDurBox: { mask: { x: 466, y: 1033, w: 226, h: 20 }, text: { x: 467, y: 1040, size: 10 } },
     fromBox: { mask: { x: 465, y: 968, w: 265, h: 42 }, text: { x: 469, y: 994, size: 13.5 } },
     toBox: { mask: { x: 465, y: 888, w: 265, h: 42 }, text: { x: 469, y: 914, size: 13.5 } },
-    servicesBox: { mask: { x: 20, y: 700, w: 440, h: 140 }, startY: 826.5, defaultX: 26, defaultW: 415, defaultH: 140, defaultFontSize: 13.0 },
+    servicesBox: { mask: { x: 20, y: 700, w: 440, h: 140 }, startY: 836.0, defaultX: 26, defaultW: 445, defaultH: 155, defaultFontSize: 13.0 },
     addServices: { startY: 727, checkX: 34, textX: 48, size: 10.5 },
     invBox: { mask: { x: 40, y: 586, w: 380, h: 84 }, text: { x: 50, y: 655, size: 10.5 }, defaultBounds: { x: 45, y: 590, w: 375, h: 76, fontSize: 10.5, lineSpacing: 1.3 } }
   },
@@ -128,7 +128,7 @@ const TEMPLATE_CONFIGS = {
     milDurBox: { mask: { x: 480, y: 1033, w: 215, h: 20 }, text: { x: 487, y: 1040, size: 10 } },
     fromBox: { mask: { x: 475, y: 968, w: 255, h: 42 }, text: { x: 479, y: 994, size: 13.5 } },
     toBox: { mask: { x: 475, y: 888, w: 255, h: 42 }, text: { x: 479, y: 914, size: 13.5 } },
-    servicesBox: { mask: { x: 20, y: 700, w: 440, h: 140 }, startY: 826.5, defaultX: 26, defaultW: 415, defaultH: 140, defaultFontSize: 13.0 },
+    servicesBox: { mask: { x: 20, y: 700, w: 440, h: 140 }, startY: 836.0, defaultX: 26, defaultW: 445, defaultH: 155, defaultFontSize: 13.0 },
     addServices: { startY: 727, checkX: 34, textX: 48, size: 10.5 },
     invBox: { mask: { x: 40, y: 586, w: 380, h: 84 }, text: { x: 50, y: 655, size: 10.5 }, defaultBounds: { x: 45, y: 590, w: 375, h: 76, fontSize: 10.5, lineSpacing: 1.3 } }
   },
@@ -1507,6 +1507,7 @@ const TEMPLATE_DEFAULT_SERVICES_APP = {
   'STANDARD.AFF MASTER.pdf': [
     { text: 'Team of movers including a supervisor.', bold: false, color: 'navy' },
     { text: 'Large Removals Van (25 m³)', bold: false, color: 'navy' },
+    { text: 'Fully insured service', bold: false, color: 'black', italic: false },
     { text: 'Regular arrival time updates on moving day', bold: false, color: 'navy' },
     { text: 'Items placed in your designated rooms and positioned as requested', bold: false, color: 'navy' },
     { text: 'Free 72-hour cancellation', bold: false, color: 'navy' }
@@ -1523,6 +1524,7 @@ const TEMPLATE_DEFAULT_SERVICES_APP = {
   'FIXED.AFF MASTER.pdf': [
     { text: 'Team of movers including a supervisor.', bold: false, color: 'navy' },
     { text: 'Large Removals Van (25 m³)', bold: false, color: 'navy' },
+    { text: 'Fully insured service', bold: false, color: 'black', italic: false },
     { text: 'Regular arrival time updates on moving day', bold: false, color: 'navy' },
     { text: 'Items placed in your designated rooms and positioned as requested', bold: false, color: 'navy' },
     { text: 'Free 72-hour cancellation', bold: false, color: 'navy' }
@@ -1539,6 +1541,7 @@ const TEMPLATE_DEFAULT_SERVICES_APP = {
   '12 MAN.AFF MASTER.pdf': [
     { text: 'Team of movers including a supervisor.', bold: false, color: 'navy' },
     { text: 'Large Removals Van (25 m³)', bold: false, color: 'navy' },
+    { text: 'Fully insured service', bold: false, color: 'black', italic: false },
     { text: 'Regular arrival time updates on moving day', bold: false, color: 'navy' },
     { text: 'Items placed in your designated rooms and positioned as requested', bold: false, color: 'navy' },
     { text: 'Free 72-hour cancellation', bold: false, color: 'navy' }
@@ -1618,10 +1621,18 @@ function buildDynamicDefaultServicesApp(templateName, vanSize, useStandardTeam, 
   const vanText = vs ? `Large Removals Van (${vs} m³)` : `Large Removals Van`;
   services.push({ text: vanText, bold: false, color: 'navy' });
 
-  // 3. Fully insured & basic furniture protection (Non-affordable only)
+  // 3. Fully insured & basic furniture protection
   if (!isAffordable) {
     services.push({ text: 'Fully insured service', bold: true, color: 'green', italic: true });
     services.push({ text: 'Basic furniture protection (covers, blankets, straps)', bold: true, color: 'green', italic: true });
+  } else {
+    const insuredEntry = { text: 'Fully insured service', bold: false, color: 'black', italic: false };
+    const existingIdx = services.findIndex(s => s.text.trim().toLowerCase() === 'fully insured service');
+    if (existingIdx !== -1) {
+      services[existingIdx] = insuredEntry;
+    } else {
+      services.push(insuredEntry);
+    }
   }
 
   // 4. Remaining standard items
@@ -1634,11 +1645,11 @@ function buildDynamicDefaultServicesApp(templateName, vanSize, useStandardTeam, 
 
 const TEMPLATE_SERVICES_DEFAULTS = {
   'STANDARD.MASTER (1).pdf': { x: 26, y: 839.1, w: 415, h: 185, fontSize: 13.0 },
-  'STANDARD.AFF MASTER.pdf': { x: 26, y: 786.0, w: 415, h: 140, fontSize: 13.0 },
+  'STANDARD.AFF MASTER.pdf': { x: 26, y: 810.0, w: 452, h: 155, fontSize: 13.0 },
   'FIXED. MASTER.pdf': { x: 26, y: 868.1, w: 415, h: 185, fontSize: 13.0 },
-  'FIXED.AFF MASTER.pdf': { x: 26, y: 826.5, w: 415, h: 140, fontSize: 13.0 },
+  'FIXED.AFF MASTER.pdf': { x: 26, y: 843.0, w: 452, h: 155, fontSize: 13.0 },
   '12 MAN  MASTER.pdf': { x: 26, y: 868.1, w: 415, h: 185, fontSize: 13.0 },
-  '12 MAN.AFF MASTER.pdf': { x: 26, y: 826.5, w: 415, h: 140, fontSize: 13.0 },
+  '12 MAN.AFF MASTER.pdf': { x: 26, y: 843.0, w: 452, h: 155, fontSize: 13.0 },
   'HOURLY LUTON. MASTER.pdf': { x: 26, y: 868.1, w: 415, h: 190, fontSize: 13.0 },
   'HOURLY TRANSIT. MASTER.pdf': { x: 26, y: 868.1, w: 415, h: 190, fontSize: 13.0 },
   'DISPOSAL.  MASTER.pdf': { x: 28, y: 660.8, w: 415, h: 135, fontSize: 13.0 }
@@ -1789,6 +1800,10 @@ function renderServicesOverlayList(fontSize, lineSpacing, isDisposal) {
       text.style.color = '#2ea043';
       text.style.fontWeight = item.bold ? 'bold' : 'normal';
       text.style.fontStyle = item.italic ? 'italic' : 'normal';
+    } else if (item.color === 'black') {
+      text.style.color = '#000000';
+      text.style.fontWeight = 'normal';
+      text.style.fontStyle = 'normal';
     }
 
     row.appendChild(check);
@@ -1804,7 +1819,12 @@ function renderServicesOverlayList(fontSize, lineSpacing, isDisposal) {
   });
 
   // Additional services (fully editable rows with Enter/Backspace support)
+  const isAffordable = state.selectedTemplate.includes('AFF');
   added.forEach((svcText, idx) => {
+    // Avoid showing a duplicate "Fully insured service" row on AFF templates
+    if (isAffordable && svcText.trim().toLowerCase() === 'fully insured service') {
+      return;
+    }
     const row = document.createElement('div');
     row.className = 'live-service-row added-service-row';
 
