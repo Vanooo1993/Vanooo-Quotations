@@ -1547,7 +1547,6 @@ const TEMPLATE_DEFAULT_SERVICES_APP = {
     { text: 'Free 72-hour cancellation', bold: false, color: 'navy' }
   ],
   'HOURLY LUTON. MASTER.pdf': [
-    { text: 'Team of movers including a supervisor.', bold: false, color: 'navy' },
     { text: 'Large Removals Van (25 m³)', bold: false, color: 'navy' },
     { text: 'Fully insured service', bold: true, color: 'green', italic: true },
     { text: 'Basic furniture protection (covers, blankets, straps)', bold: true, color: 'green', italic: true },
@@ -1556,7 +1555,6 @@ const TEMPLATE_DEFAULT_SERVICES_APP = {
     { text: 'Free 72-hour cancellation', bold: false, color: 'navy' }
   ],
   'HOURLY TRANSIT. MASTER.pdf': [
-    { text: 'Team of movers including a supervisor.', bold: false, color: 'navy' },
     { text: 'Large Removals Van (10 m³)', bold: false, color: 'navy' },
     { text: 'Fully insured service', bold: true, color: 'green', italic: true },
     { text: 'Basic furniture protection (covers, blankets, straps)', bold: true, color: 'green', italic: true },
