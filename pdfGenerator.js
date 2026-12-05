@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { PDFDocument, rgb, StandardFonts } = require('pdf-lib');
+const { PDFDocument, rgb, StandardFonts, PDFDict, PDFArray, PDFStream } = require('pdf-lib');
 
 const TEMPLATES = [
   'STANDARD.MASTER (1).pdf',
@@ -445,6 +445,40 @@ function getTemplateBuffer(templateDir, templateName) {
   return TEMPLATE_BUFFERS.get(actualFile);
 }
 
+// ISO 32000-1 §7.3.8.1: A PDF stream must always be an indirect object.
+// Promote any direct PDFStream nested inside a dictionary or array to a registered indirect PDFRef
+// so spec-compliant viewers (Chrome PDFium, Edge, Adobe Acrobat, Preview) render all page content.
+function ensureIndirectStreams(pdfDoc) {
+  const entries = Array.from(pdfDoc.context.enumerateIndirectObjects());
+  const walk = (container) => {
+    if (container instanceof PDFDict) {
+      for (const [key, val] of container.entries()) {
+        if (val instanceof PDFStream) {
+          const ref = pdfDoc.context.register(val);
+          container.set(key, ref);
+          if (val.dict) walk(val.dict);
+        } else if (val instanceof PDFDict || val instanceof PDFArray) {
+          walk(val);
+        }
+      }
+    } else if (container instanceof PDFArray) {
+      for (let i = 0; i < container.size(); i++) {
+        const val = container.get(i);
+        if (val instanceof PDFStream) {
+          const ref = pdfDoc.context.register(val);
+          container.set(i, ref);
+          if (val.dict) walk(val.dict);
+        } else if (val instanceof PDFDict || val instanceof PDFArray) {
+          walk(val);
+        }
+      }
+    }
+  };
+  for (const [, obj] of entries) {
+    walk(obj);
+  }
+}
+
 async function generateQuotation(data, templateDir = './templates_pdf') {
   const templateName = data.template || 'STANDARD.MASTER (1).pdf';
   const cfg = TEMPLATE_CONFIGS[templateName];
@@ -454,6 +488,7 @@ async function generateQuotation(data, templateDir = './templates_pdf') {
 
   const pdfBytes = getTemplateBuffer(templateDir, templateName);
   const pdfDoc = await PDFDocument.load(pdfBytes);
+  ensureIndirectStreams(pdfDoc);
   const page = pdfDoc.getPages()[0];
   const { width, height } = page.getSize();
 
@@ -1013,7 +1048,12 @@ async function generateQuotation(data, templateDir = './templates_pdf') {
     contPage.drawText('13 Kingfisher Close, Cringleford, Norwich', { x: width - 240, y: 15, size: 9.5, font: fontRegular, color: white });
   }
 
-  return await pdfDoc.save();
+  ensureIndirectStreams(pdfDoc);
+  const savedBytes = await pdfDoc.save({ useObjectStreams: false });
+  if (!savedBytes || savedBytes.length < 100) {
+    throw new Error('Generated PDF buffer is unexpectedly empty.');
+  }
+  return savedBytes;
 }
 
 module.exports = {

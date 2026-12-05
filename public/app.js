@@ -1030,8 +1030,14 @@ function getFormData() {
 }
 
 function triggerPreviewUpdate(immediate = false) {
-  // Invalidate export cache since current data has changed
+  // Immediately invalidate export cache and cancel any in-flight background export
+  // so an outdated or cancelled request can never overwrite cached export bytes.
   state.cachedExport = null;
+  state.renderSeq++;
+  if (state.activeFetchController) {
+    state.activeFetchController.abort();
+    state.activeFetchController = null;
+  }
 
   // 1. Instant client-side preview update (< 1ms latency, 60fps responsive typing)
   renderCurrentPage();
@@ -1042,13 +1048,31 @@ function triggerPreviewUpdate(immediate = false) {
 }
 
 function isPdfBytesValid(bytes) {
-  if (!bytes || bytes.length < 100) return false;
+  if (!(bytes instanceof Uint8Array)) return false;
+  if (!bytes.buffer || bytes.buffer.byteLength < bytes.byteLength) return false;
+  if (bytes.length < 100) return false;
   // Check %PDF- header (0x25 0x50 0x44 0x46 0x2D)
-  return bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46 && bytes[4] === 0x2D;
+  if (bytes[0] !== 0x25 || bytes[1] !== 0x50 || bytes[2] !== 0x44 || bytes[3] !== 0x46 || bytes[4] !== 0x2D) {
+    return false;
+  }
+  // Check %%EOF trailer within last 1024 bytes
+  const tailStart = Math.max(0, bytes.length - 1024);
+  let tail = '';
+  for (let i = tailStart; i < bytes.length; i++) {
+    tail += String.fromCharCode(bytes[i]);
+  }
+  return tail.includes('%%EOF');
 }
 
-async function fetchQuotationPdfBytes(payload, signal) {
-  const response = await fetch('/api/generate-pdf', {
+async function fetchQuotationPdfBytes(payload, signal, downloadOpts = null) {
+  let endpoint = '/api/generate-pdf';
+  if (downloadOpts && downloadOpts.download) {
+    const params = new URLSearchParams({ download: '1' });
+    if (downloadOpts.filename) params.set('filename', downloadOpts.filename);
+    endpoint = `/api/generate-pdf?${params.toString()}`;
+  }
+
+  const response = await fetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
@@ -1067,8 +1091,16 @@ async function fetchQuotationPdfBytes(payload, signal) {
 
   const arrayBuffer = await response.arrayBuffer();
   const bytes = new Uint8Array(arrayBuffer);
+  const contentLengthHeader = response.headers.get('content-length');
+  const contentEncoding = response.headers.get('content-encoding');
+  if (contentLengthHeader && !contentEncoding) {
+    const expectedLen = parseInt(contentLengthHeader, 10);
+    if (!isNaN(expectedLen) && expectedLen > 0 && bytes.length !== expectedLen) {
+      throw new Error(`Incomplete PDF download (received ${bytes.length} of ${expectedLen} bytes).`);
+    }
+  }
   if (!isPdfBytesValid(bytes)) {
-    throw new Error('Server returned invalid or empty PDF data.');
+    throw new Error('Server returned invalid or incomplete PDF data.');
   }
   return bytes;
 }
@@ -1078,32 +1110,42 @@ async function runBackgroundExportSync() {
   if (state.activeFetchController) {
     state.activeFetchController.abort();
   }
-  state.activeFetchController = new AbortController();
+  const controller = new AbortController();
+  state.activeFetchController = controller;
 
   try {
     const payload = getFormData();
     payload.forPreview = false;
     const hash = computeStateHash(payload);
 
-    const pdfBytes = await fetchQuotationPdfBytes(payload, state.activeFetchController.signal);
-    if (seq !== state.renderSeq) return; // Superseded by newer input
+    const pdfBytes = await fetchQuotationPdfBytes(payload, controller.signal);
+    if (seq !== state.renderSeq || controller.signal.aborted) return; // Superseded by newer input
 
+    // Keep an isolated copy before giving a separate copy to PDF.js worker
+    const preservedBytes = pdfBytes.slice();
     const loadingTask = pdfjsLib.getDocument({
-      data: new Uint8Array(pdfBytes),
+      data: pdfBytes.slice(),
       cMapUrl: 'lib/cmaps/',
       cMapPacked: true,
       standardFontDataUrl: 'lib/standard_fonts/'
     });
 
     const pdfDoc = await loadingTask.promise;
-    if (seq !== state.renderSeq) return;
+    if (seq !== state.renderSeq || controller.signal.aborted) return;
 
-    state.currentPdfBytes = new Uint8Array(pdfBytes);
+    // Final check that form state still matches this export hash and bytes are intact
+    const latestPayload = getFormData();
+    latestPayload.forPreview = false;
+    if (computeStateHash(latestPayload) !== hash || !isPdfBytesValid(preservedBytes)) {
+      return;
+    }
+
+    state.currentPdfBytes = preservedBytes.slice();
     state.currentPdfDoc = pdfDoc;
     state.totalPageCount = pdfDoc.numPages;
     state.cachedExport = {
       hash,
-      bytes: new Uint8Array(pdfBytes),
+      bytes: preservedBytes,
       pdfDoc
     };
 
@@ -2247,24 +2289,41 @@ async function downloadCurrentPdf() {
     const payload = getFormData();
     payload.forPreview = false;
     const currentHash = computeStateHash(payload);
+    const filename = `${getDownloadBaseName()}.pdf`;
 
     let pdfBytes;
-    if (state.cachedExport && state.cachedExport.hash === currentHash && state.cachedExport.bytes) {
-      // Re-use pre-generated export PDF with 0ms wait!
-      pdfBytes = state.cachedExport.bytes;
+    if (
+      state.cachedExport &&
+      state.cachedExport.hash === currentHash &&
+      isPdfBytesValid(state.cachedExport.bytes)
+    ) {
+      // Re-use validated pre-generated export PDF using a fresh isolated copy
+      pdfBytes = state.cachedExport.bytes.slice();
     } else {
-      pdfBytes = await fetchQuotationPdfBytes(payload);
-      if (!isPdfBytesValid(pdfBytes)) {
+      // Immediate download path: fetch fresh complete PDF directly from server
+      const freshBytes = await fetchQuotationPdfBytes(payload, undefined, {
+        download: true,
+        filename
+      });
+      if (!isPdfBytesValid(freshBytes)) {
         throw new Error('Generated PDF bytes failed validation.');
       }
-      const loadingTask = pdfjsLib.getDocument({
-        data: new Uint8Array(pdfBytes),
-        cMapUrl: 'lib/cmaps/',
-        cMapPacked: true,
-        standardFontDataUrl: 'lib/standard_fonts/'
-      });
-      const exportDoc = await loadingTask.promise;
-      state.cachedExport = { hash: currentHash, bytes: new Uint8Array(pdfBytes), pdfDoc: exportDoc };
+      pdfBytes = freshBytes.slice();
+
+      // Cache only if the form state has not changed while the download request was in flight
+      const latestPayload = getFormData();
+      latestPayload.forPreview = false;
+      if (computeStateHash(latestPayload) === currentHash) {
+        state.cachedExport = {
+          hash: currentHash,
+          bytes: freshBytes.slice(),
+          pdfDoc: null
+        };
+      }
+    }
+
+    if (!isPdfBytesValid(pdfBytes)) {
+      throw new Error('Generated PDF file is empty or corrupted.');
     }
 
     const blob = new Blob([pdfBytes], { type: 'application/pdf' });
@@ -2272,7 +2331,7 @@ async function downloadCurrentPdf() {
       throw new Error('Generated PDF file is empty.');
     }
 
-    triggerSafeBlobDownload(blob, `${getDownloadBaseName()}.pdf`);
+    triggerSafeBlobDownload(blob, filename);
   } catch (err) {
     console.error('PDF Download failed:', err);
     showError(`PDF download failed: ${err.message}`);
@@ -2295,18 +2354,32 @@ async function downloadCurrentPng() {
     if (state.cachedExport && state.cachedExport.hash === currentHash && state.cachedExport.pdfDoc) {
       exportDoc = state.cachedExport.pdfDoc;
     } else {
-      const freshBytes = await fetchQuotationPdfBytes(payload);
-      if (!isPdfBytesValid(freshBytes)) {
-        throw new Error('Generated PDF bytes failed validation.');
+      let sourceBytes;
+      if (
+        state.cachedExport &&
+        state.cachedExport.hash === currentHash &&
+        isPdfBytesValid(state.cachedExport.bytes)
+      ) {
+        sourceBytes = state.cachedExport.bytes.slice();
+      } else {
+        sourceBytes = await fetchQuotationPdfBytes(payload);
+        if (!isPdfBytesValid(sourceBytes)) {
+          throw new Error('Generated PDF bytes failed validation.');
+        }
       }
+      const preservedBytes = sourceBytes.slice();
       const loadingTask = pdfjsLib.getDocument({
-        data: new Uint8Array(freshBytes),
+        data: sourceBytes.slice(),
         cMapUrl: 'lib/cmaps/',
         cMapPacked: true,
         standardFontDataUrl: 'lib/standard_fonts/'
       });
       exportDoc = await loadingTask.promise;
-      state.cachedExport = { hash: currentHash, bytes: new Uint8Array(freshBytes), pdfDoc: exportDoc };
+      const latestPayload = getFormData();
+      latestPayload.forPreview = false;
+      if (computeStateHash(latestPayload) === currentHash) {
+        state.cachedExport = { hash: currentHash, bytes: preservedBytes, pdfDoc: exportDoc };
+      }
     }
 
     const page = await exportDoc.getPage(state.currentPageNum);
